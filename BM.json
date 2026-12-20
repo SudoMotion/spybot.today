@@ -1,0 +1,312 @@
+[
+  {
+    "name": "Tata Capital Voice Call",
+    "url": "https://mobapp.tatacapital.com/DLPDelegator/authentication/mobile/v0.1/sendOtpOnVoice",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "okhttp/4.9.0"
+    },
+    "data": "{\"phone\":\"{phone}\",\"applSource\":\"\",\"isOtpViaCallAtLogin\":\"true\"}"
+  },
+  {
+    "name": "1MG Voice Call",
+    "url": "https://www.1mg.com/auth_api/v6/create_token",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "User-Agent": "okhttp/3.9.1"
+    },
+    "data": "{\"number\":\"{phone}\",\"is_corporate_user\":false,\"otp_on_call\":true}"
+  },
+  {
+    "name": "Swiggy Voice Call",
+    "url": "https://profile.swiggy.com/api/v3/app/request_call_verification",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "User-Agent": "Swiggy-Android",
+      "version-code": "1161",
+      "app-version": "4.38.1"
+    },
+    "data": "{\"mobile\":\"{phone}\"}"
+  },
+  {
+    "name": "PenPencil Voice Call",
+    "url": "https://api.penpencil.co/v1/users/resend-otp?smsType=2",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "User-Agent": "okhttp/3.9.1"
+    },
+    "data": "{\"organizationId\":\"5eb393ee95fab7468a79d189\",\"mobile\":\"{phone}\"}"
+  },
+  {
+    "name": "KPN Fresh WhatsApp",
+    "url": "https://api.kpnfresh.com/s/authn/api/v1/otp-generate?channel=AND&version=3.2.6",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8",
+      "x-app-id": "66ef3594-1e51-4e15-87c5-05fc8208a20f",
+      "x-app-version": "3.2.6",
+      "User-Agent": "okhttp/5.0.0-alpha.11"
+    },
+    "data": "{\"notification_channel\":\"WHATSAPP\",\"phone_number\":{\"country_code\":\"+91\",\"number\":\"{phone}\"}}"
+  },
+  {
+    "name": "Stratzy WhatsApp",
+    "url": "https://stratzy.in/api/web/whatsapp/sendOTP",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Origin": "https://stratzy.in",
+      "Referer": "https://stratzy.in/login"
+    },
+    "data": "{\"phoneNo\":\"{phone}\"}"
+  },
+  {
+    "name": "Rappi WhatsApp",
+    "url": "https://services.mxgrability.rappi.com/api/rappi-authentication/login/whatsapp/create",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "User-Agent": "okhttp/3.9.1"
+    },
+    "data": "{\"country_code\":\"+91\",\"phone\":\"{phone}\"}"
+  },
+  {
+    "name": "Eka Care WhatsApp",
+    "url": "https://auth.eka.care/auth/init",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8",
+      "Flavour": "android",
+      "Client-Id": "androidp",
+      "User-Agent": "okhttp/4.9.3"
+    },
+    "data": "{\"payload\":{\"allowWhatsapp\":true,\"mobile\":\"+91{phone}\"},\"type\":\"mobile\"}"
+  },
+  {
+    "name": "Foxy WhatsApp",
+    "url": "https://www.foxy.in/api/v2/users/send_otp",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Platform": "web",
+      "Origin": "https://www.foxy.in"
+    },
+    "data": "{\"user\":{\"phone_number\":\"+91{phone}\"},\"via\":\"whatsapp\"}"
+  },
+  {
+    "name": "Jockey WhatsApp",
+    "url": "https://www.jockey.in/apps/jotp/api/login/resend-otp/+91{phone}?whatsapp=true",
+    "method": "GET",
+    "headers": {
+      "Referer": "https://www.jockey.in/"
+    },
+    "data": null
+  },
+  {
+    "name": "Hungama Music SMS",
+    "url": "https://communication.api.hungama.com/v1/communication/otp",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Origin": "https://www.hungama.com",
+      "Referer": "https://www.hungama.com/",
+      "identifier": "home",
+      "country_code": "IN"
+    },
+    "data": "{\"mobileNo\":\"{phone}\",\"countryCode\":\"+91\",\"appCode\":\"un\",\"messageId\":\"1\",\"device\":\"web\",\"variant\":\"v1\",\"templateCode\":1}"
+  },
+  {
+    "name": "Meru Cab SMS",
+    "url": "https://merucabapp.com/api/otp/generate",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Mid": "287187234baee1714faa43f25bdf851b3eff3fa9fbdc90d1d249bd03898e3fd9",
+      "AppVersion": "245",
+      "ApiVersion": "6.2.55",
+      "DeviceType": "Android",
+      "User-Agent": "okhttp/4.9.0"
+    },
+    "data": "mobile_number={phone}"
+  },
+  {
+    "name": "Dayco India SMS",
+    "url": "https://ekyc.daycoindia.com/api/nscript_functions.php",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+      "X-Requested-With": "XMLHttpRequest",
+      "Origin": "https://ekyc.daycoindia.com",
+      "Referer": "https://ekyc.daycoindia.com/verify_otp.php"
+    },
+    "data": "api=send_otp&brand=dayco&mob={phone}&resend_otp=resend_otp"
+  },
+  {
+    "name": "Doubtnut SMS",
+    "url": "https://api.doubtnut.com/v4/student/login",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "User-Agent": "okhttp/5.0.0-alpha.2",
+      "version_code": "1160"
+    },
+    "data": "{\"app_version\":\"7.10.51\",\"phone_number\":\"{phone}\",\"language\":\"en\",\"udid\":\"b751fb63c0ae17ba\"}"
+  },
+  {
+    "name": "NoBroker SMS",
+    "url": "https://www.nobroker.in/api/v3/account/otp/send",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Origin": "https://www.nobroker.in",
+      "Referer": "https://www.nobroker.in/"
+    },
+    "data": "phone={phone}&countryCode=IN"
+  },
+  {
+    "name": "Shiprocket SMS",
+    "url": "https://sr-wave-api.shiprocket.in/v1/customer/auth/otp/send",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Origin": "https://app.shiprocket.in",
+      "Referer": "https://app.shiprocket.in/"
+    },
+    "data": "{\"mobileNumber\":\"{phone}\"}"
+  },
+  {
+    "name": "KPN Fresh SMS",
+    "url": "https://api.kpnfresh.com/s/authn/api/v1/otp-generate?channel=WEB&version=1.0.0",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "x-channel-id": "WEB",
+      "x-app-id": "d7547338-c70e-4130-82e3-1af74eda6797",
+      "Origin": "https://www.kpnfresh.com"
+    },
+    "data": "{\"phone_number\":{\"number\":\"{phone}\",\"country_code\":\"+91\"}}"
+  },
+  {
+    "name": "Servetel SMS",
+    "url": "https://api.servetel.in/v1/auth/otp",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded; charset=utf-8",
+      "User-Agent": "Dalvik/2.1.0"
+    },
+    "data": "mobile_number={phone}"
+  },
+  {
+    "name": "Lenskart SMS",
+    "url": "https://api-gateway.juno.lenskart.com/v3/customers/sendOtp",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "X-API-Client": "mobilesite",
+      "X-Country-Code": "IN",
+      "Origin": "https://www.lenskart.com"
+    },
+    "data": "{\"captcha\":null,\"phoneCode\":\"+91\",\"telephone\":\"{phone}\"}"
+  },
+  {
+    "name": "ShemarooMe SMS",
+    "url": "https://www.shemaroome.com/users/resend_otp",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+      "X-Requested-With": "XMLHttpRequest",
+      "Origin": "https://www.shemaroome.com",
+      "Referer": "https://www.shemaroome.com/users/sign_in"
+    },
+    "data": "mobile_no=%2B91{phone}"
+  },
+  {
+    "name": "BikeFixup SMS",
+    "url": "https://api.bikefixup.com/api/v2/send-registration-otp",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json; charset=UTF-8",
+      "client": "app",
+      "User-Agent": "Dart/3.6 (dart:io)"
+    },
+    "data": "{\"phone\":\"{phone}\",\"app_signature\":\"4pFtQJwcz6y\"}"
+  },
+  {
+    "name": "Stratzy SMS",
+    "url": "https://stratzy.in/api/web/auth/sendPhoneOTP",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Origin": "https://stratzy.in",
+      "Referer": "https://stratzy.in/login"
+    },
+    "data": "{\"phoneNo\":\"{phone}\"}"
+  },
+  {
+    "name": "PenPencil SMS",
+    "url": "https://api.penpencil.co/v1/users/resend-otp?smsType=1",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "User-Agent": "okhttp/3.9.1"
+    },
+    "data": "{\"organizationId\":\"5eb393ee95fab7468a79d189\",\"mobile\":\"{phone}\"}"
+  },
+  {
+    "name": "Wakefit SMS",
+    "url": "https://api.wakefit.co/api/consumer-sms-otp/",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Origin": "https://www.wakefit.co",
+      "API-Secret-Key": "ycq55IbIjkLb",
+      "API-Token": "c84d563b77441d784dce71323f69eb42"
+    },
+    "data": "{\"mobile\":\"{phone}\",\"whatsapp_opt_in\":1}"
+  },
+  {
+    "name": "Jockey SMS",
+    "url": "https://www.jockey.in/apps/jotp/api/login/send-otp/+91{phone}?whatsapp=false",
+    "method": "GET",
+    "headers": {
+      "Referer": "https://www.jockey.in/"
+    },
+    "data": null
+  },
+  {
+    "name": "Univest SMS",
+    "url": "https://api.univest.in/api/auth/send-otp?type=web4&countryCode=91&contactNumber={phone}",
+    "method": "GET",
+    "headers": {
+      "User-Agent": "okhttp/3.9.1"
+    },
+    "data": null
+  },
+  {
+    "name": "Snitch SMS",
+    "url": "https://mxemjhp3rt.ap-south-1.awsapprunner.com/auth/otps/v2",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "client-id": "snitch_secret",
+      "Origin": "https://www.snitch.com"
+    },
+    "data": "{\"mobile_number\":\"+91{phone}\"}"
+  },
+  {
+    "name": "Beepkart SMS",
+    "url": "https://api.beepkart.com/buyer/api/v2/public/leads/buyer/otp",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json",
+      "Origin": "https://www.beepkart.com",
+      "Referer": "https://www.beepkart.com/",
+      "appname": "Website"
+    },
+    "data": "{\"city\":362,\"fullName\":\"\",\"phone\":\"{phone}\",\"source\":\"myaccount\",\"consent\":false,\"whatsappConsent\":false}"
+  }
+]

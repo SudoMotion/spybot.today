@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
+  <!-- Face Background -->
+  <circle cx="18" cy="18" r="16" fill="#FFC83B"/>
+  
+  <!-- Subtle Gradient / Lighting Shadow -->
+  <circle cx="18" cy="18" r="16" fill="none" stroke="#E6A817" stroke-width="1"/>
+
+  <!-- Rosy Blushing Cheeks (Row 3, Col 3) -->
+  <ellipse cx="6.8" cy="21.5" rx="3.6" ry="2.2" fill="#FF7043" opacity="0.8"/>
+  <ellipse cx="29.2" cy="21.5" rx="3.6" ry="2.2" fill="#FF7043" opacity="0.8"/>
+
+  <!-- Smiling Eyes (Curved Happy Arcs) -->
+  <path d="M8.8 14.8 C10.2 11.2 13.8 11.2 15.2 14.8" fill="none" stroke="#263238" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M20.8 14.8 C22.2 11.2 25.8 11.2 27.2 14.8" fill="none" stroke="#263238" stroke-width="2.3" stroke-linecap="round"/>
+
+  <!-- Warm Sweet Smile Mouth -->
+  <path d="M12.2 21.8 C13.8 27.5 22.2 27.5 23.8 21.8" fill="none" stroke="#263238" stroke-width="2.3" stroke-linecap="round"/>
+</svg>

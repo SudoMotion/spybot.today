@@ -1,0 +1,39 @@
+# /.htaccess
+Options -Indexes
+
+RewriteEngine On
+RewriteBase /
+
+# Block direct access to sensitive configuration, database, environment, and log files
+<FilesMatch "(^\.env|\.(sqlite|db|sql|log|bak|md)$)">
+    Require all denied
+</FilesMatch>
+
+# Block direct access to sensitive JSON files (keep assets/ animations allowed)
+RewriteRule ^(include|cron|\.)/.*\.json$ - [F,L]
+RewriteRule ^firebase-service\.json$ - [F,L]
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Protect uploads directory: require authentication via view_image.php
+RewriteRule ^(?:spyadmin/)?uploads/(.+)$ view_image.php?file=$1 [QSA,L]
+
+# Serve real files/dirs as-is
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Map "/foo" -> "foo.php" when that file exists
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [QSA,L]
+
+# Otherwise, route to index.php
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,58 @@
+# ==========================================
+# Apache Configuration for Production Root
+# ==========================================
+Options -Indexes
+RewriteEngine On
+
+# 1. Deny access to sensitive files
+<FilesMatch "(^\.env|\.(sqlite|sqlite3|db|sql|log|bak|md|json)$)">
+    Require all denied
+</FilesMatch>
+
+# 2. Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 3. Direct API & Permanent Download mappings
+RewriteRule ^download/latest/?$ download_latest.php [QSA,L]
+RewriteRule ^download/info/?$ spyadmin/api/apk_info.php [QSA,L]
+RewriteRule ^api/apk/latest/?$ spyadmin/api/apk_info.php [QSA,L]
+RewriteRule ^api/bridge/?$ spyadmin/api/bridge_api.php [QSA,L]
+RewriteRule ^api/mario/?$ spyadmin/api/mario_api.php [QSA,L]
+RewriteRule ^api/fleet/?(.*)$ spyadmin/api/fleet_api.php [QSA,L]
+RewriteRule ^api/device/?(.*)$ spyadmin/api/fleet_api.php [QSA,L]
+RewriteRule ^api\.php$ spyadmin/api/api.php [QSA,L]
+RewriteRule ^number\.php$ spyadmin/api/number.php [QSA,L]
+RewriteRule ^save_pin\.php$ spyadmin/api/save_pin.php [QSA,L]
+RewriteRule ^uploads/(.*)$ spyadmin/uploads/$1 [QSA,L]
+
+# 4. If request is for existing file or directory, serve directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 5. Clean URLs for spyadmin (e.g. /dashboard -> spyadmin/dashboard.php)
+RewriteCond %{DOCUMENT_ROOT}/spyadmin/$1.php -f
+RewriteRule ^(.+?)/?$ spyadmin/$1.php [QSA,L]
+
+# 6. Default root routes to spyadmin index.php
+RewriteRule ^$ spyadmin/index.php [QSA,L]
+
+# 7. Compression & Static Asset Caching
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>

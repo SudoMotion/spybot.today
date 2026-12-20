@@ -1,0 +1,531 @@
+[
+    {
+        "timestamp": "2026-11-21 07:03:23",
+        "epoch": 1795244603,
+        "action": "CODE_REQUEST_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "session_id": "mock_sess_35403a259f4815143a545218c45de075",
+            "mock_otp": "123456",
+            "message": "Verification code sent successfully via SMS to +919876543210. (Test OTP: 123456)",
+            "raw": {
+                "status": 200,
+                "provider": "MockSandbox",
+                "timestamp": 1795244603,
+                "mock_code": "123456"
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:23",
+        "epoch": 1795244603,
+        "action": "VERIFICATION_FAILED",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "INCORRECT_CODE",
+        "details": {
+            "success": false,
+            "message": "Incorrect verification code. Please check SMS and try again.",
+            "deactivated": false,
+            "raw": {
+                "submitted_code": "000000"
+            },
+            "error": "INCORRECT_CODE"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:23",
+        "epoch": 1795244603,
+        "action": "VERIFICATION_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "message": "RCS chat features permanently deactivated for +919876543210. All future OTPs will route via GSM SMS.",
+            "deactivated": true,
+            "raw": {
+                "status": 200,
+                "deactivated": true,
+                "session_id": "mock_sess_35403a259f4815143a545218c45de075",
+                "timestamp": 1795244603
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:23",
+        "epoch": 1795244603,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+919999999999",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "RATE_LIMIT_EXCEEDED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Simulated Rate Limit: Too many verification attempts. Retry later.",
+            "raw": {
+                "status": 429,
+                "code": "RATE_LIMIT_EXCEEDED"
+            },
+            "error": "RATE_LIMIT_EXCEEDED"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:23",
+        "epoch": 1795244603,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+910000000000",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "NOT_RCS_REGISTERED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Simulated Carrier Failure: Number is not registered for RCS.",
+            "raw": {
+                "status": 404,
+                "code": "NOT_RCS_REGISTERED"
+            },
+            "error": "NOT_RCS_REGISTERED"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:23",
+        "epoch": 1795244603,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+919876543210",
+        "provider": "Google Messages Deactivation Gateway (messages.google.com)",
+        "success": false,
+        "error": "RECAPTCHA_REQUIRED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Missing Google reCAPTCHA Enterprise token. Google requires a valid client-side reCAPTCHA token (site-key: 6LdJXEEgAAAAAIAXmMPafzNatvOW1Dg8xh2TZRaW) to trigger SMS code dispatch.",
+            "raw": null,
+            "error": "RECAPTCHA_REQUIRED",
+            "site_key": "6LdJXEEgAAAAAIAXmMPafzNatvOW1Dg8xh2TZRaW",
+            "instructions": "Solve the embedded reCAPTCHA challenge in the UI or provide a valid recaptcha_token parameter."
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:54",
+        "epoch": 1795244634,
+        "action": "CODE_REQUEST_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "session_id": "mock_sess_4d277b5fa80d958ac19c2f2c9fba0fba",
+            "mock_otp": "123456",
+            "message": "Verification code sent successfully via SMS to +919876543210. (Test OTP: 123456)",
+            "raw": {
+                "status": 200,
+                "provider": "MockSandbox",
+                "timestamp": 1795244634,
+                "mock_code": "123456"
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:54",
+        "epoch": 1795244634,
+        "action": "VERIFICATION_FAILED",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "INCORRECT_CODE",
+        "details": {
+            "success": false,
+            "message": "Incorrect verification code. Please check SMS and try again.",
+            "deactivated": false,
+            "raw": {
+                "submitted_code": "000000"
+            },
+            "error": "INCORRECT_CODE"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:54",
+        "epoch": 1795244634,
+        "action": "VERIFICATION_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "message": "RCS chat features permanently deactivated for +919876543210. All future OTPs will route via GSM SMS.",
+            "deactivated": true,
+            "raw": {
+                "status": 200,
+                "deactivated": true,
+                "session_id": "mock_sess_4d277b5fa80d958ac19c2f2c9fba0fba",
+                "timestamp": 1795244634
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:54",
+        "epoch": 1795244634,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+919999999999",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "RATE_LIMIT_EXCEEDED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Simulated Rate Limit: Too many verification attempts. Retry later.",
+            "raw": {
+                "status": 429,
+                "code": "RATE_LIMIT_EXCEEDED"
+            },
+            "error": "RATE_LIMIT_EXCEEDED"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:54",
+        "epoch": 1795244634,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+910000000000",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "NOT_RCS_REGISTERED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Simulated Carrier Failure: Number is not registered for RCS.",
+            "raw": {
+                "status": 404,
+                "code": "NOT_RCS_REGISTERED"
+            },
+            "error": "NOT_RCS_REGISTERED"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:03:54",
+        "epoch": 1795244634,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+919876543299",
+        "provider": "Google Messages Deactivation Gateway (messages.google.com)",
+        "success": false,
+        "error": "RECAPTCHA_REQUIRED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Missing Google reCAPTCHA Enterprise token. Google requires a valid client-side reCAPTCHA token (site-key: 6LdJXEEgAAAAAIAXmMPafzNatvOW1Dg8xh2TZRaW) to trigger SMS code dispatch.",
+            "raw": null,
+            "error": "RECAPTCHA_REQUIRED",
+            "site_key": "6LdJXEEgAAAAAIAXmMPafzNatvOW1Dg8xh2TZRaW",
+            "instructions": "Solve the embedded reCAPTCHA challenge in the UI or provide a valid recaptcha_token parameter."
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:05:07",
+        "epoch": 1795244707,
+        "action": "CODE_REQUEST_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "session_id": "mock_sess_ab2dd22b53c69604a0c9fccadff85382",
+            "mock_otp": "123456",
+            "message": "Verification code sent successfully via SMS to +919876543210. (Test OTP: 123456)",
+            "raw": {
+                "status": 200,
+                "provider": "MockSandbox",
+                "timestamp": 1795244707,
+                "mock_code": "123456"
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:05:07",
+        "epoch": 1795244707,
+        "action": "VERIFICATION_FAILED",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "INCORRECT_CODE",
+        "details": {
+            "success": false,
+            "message": "Incorrect verification code. Please check SMS and try again.",
+            "deactivated": false,
+            "raw": {
+                "submitted_code": "000000"
+            },
+            "error": "INCORRECT_CODE"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:05:07",
+        "epoch": 1795244707,
+        "action": "VERIFICATION_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "message": "RCS chat features permanently deactivated for +919876543210. All future OTPs will route via GSM SMS.",
+            "deactivated": true,
+            "raw": {
+                "status": 200,
+                "deactivated": true,
+                "session_id": "mock_sess_ab2dd22b53c69604a0c9fccadff85382",
+                "timestamp": 1795244707
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:10:38",
+        "epoch": 1795245038,
+        "action": "CODE_REQUEST_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "session_id": "mock_sess_ec05b083a644cb3b40dfc9b853d03fd4",
+            "mock_otp": "123456",
+            "message": "Verification code sent successfully via SMS to +919876543210. (Test OTP: 123456)",
+            "raw": {
+                "status": 200,
+                "provider": "MockSandbox",
+                "timestamp": 1795245038,
+                "mock_code": "123456"
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:10:38",
+        "epoch": 1795245038,
+        "action": "VERIFICATION_FAILED",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "INCORRECT_CODE",
+        "details": {
+            "success": false,
+            "message": "Incorrect verification code. Please check SMS and try again.",
+            "deactivated": false,
+            "raw": {
+                "submitted_code": "000000"
+            },
+            "error": "INCORRECT_CODE"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:10:38",
+        "epoch": 1795245038,
+        "action": "VERIFICATION_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "message": "RCS chat features permanently deactivated for +919876543210. All future OTPs will route via GSM SMS.",
+            "deactivated": true,
+            "raw": {
+                "status": 200,
+                "deactivated": true,
+                "session_id": "mock_sess_ec05b083a644cb3b40dfc9b853d03fd4",
+                "timestamp": 1795245038
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:10:40",
+        "epoch": 1795245040,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+919999999999",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "RATE_LIMIT_EXCEEDED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Simulated Rate Limit: Too many verification attempts. Retry later.",
+            "raw": {
+                "status": 429,
+                "code": "RATE_LIMIT_EXCEEDED"
+            },
+            "error": "RATE_LIMIT_EXCEEDED"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:10:40",
+        "epoch": 1795245040,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+910000000000",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "NOT_RCS_REGISTERED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Simulated Carrier Failure: Number is not registered for RCS.",
+            "raw": {
+                "status": 404,
+                "code": "NOT_RCS_REGISTERED"
+            },
+            "error": "NOT_RCS_REGISTERED"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:10:40",
+        "epoch": 1795245040,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+919876543299",
+        "provider": "Google Messages Deactivation Gateway (messages.google.com)",
+        "success": false,
+        "error": "RECAPTCHA_REQUIRED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Missing Google reCAPTCHA Enterprise token. Google requires a valid client-side reCAPTCHA token (site-key: 6LdJXEEgAAAAAIAXmMPafzNatvOW1Dg8xh2TZRaW) to trigger SMS code dispatch.",
+            "raw": null,
+            "error": "RECAPTCHA_REQUIRED",
+            "site_key": "6LdJXEEgAAAAAIAXmMPafzNatvOW1Dg8xh2TZRaW",
+            "instructions": "Solve the embedded reCAPTCHA challenge in the UI or provide a valid recaptcha_token parameter."
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:11:41",
+        "epoch": 1795245101,
+        "action": "CODE_REQUEST_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "session_id": "mock_sess_d62989b897d4a394b18f465858c9b56b",
+            "mock_otp": "123456",
+            "message": "Verification code sent successfully via SMS to +919876543210. (Test OTP: 123456)",
+            "raw": {
+                "status": 200,
+                "provider": "MockSandbox",
+                "timestamp": 1795245101,
+                "mock_code": "123456"
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:11:41",
+        "epoch": 1795245101,
+        "action": "VERIFICATION_FAILED",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "INCORRECT_CODE",
+        "details": {
+            "success": false,
+            "message": "Incorrect verification code. Please check SMS and try again.",
+            "deactivated": false,
+            "raw": {
+                "submitted_code": "000000"
+            },
+            "error": "INCORRECT_CODE"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:11:41",
+        "epoch": 1795245101,
+        "action": "VERIFICATION_SUCCESS",
+        "phone": "+919876543210",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": true,
+        "error": null,
+        "details": {
+            "success": true,
+            "message": "RCS chat features permanently deactivated for +919876543210. All future OTPs will route via GSM SMS.",
+            "deactivated": true,
+            "raw": {
+                "status": 200,
+                "deactivated": true,
+                "session_id": "mock_sess_d62989b897d4a394b18f465858c9b56b",
+                "timestamp": 1795245101
+            },
+            "error": null
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:11:42",
+        "epoch": 1795245102,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+919999999999",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "RATE_LIMIT_EXCEEDED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Simulated Rate Limit: Too many verification attempts. Retry later.",
+            "raw": {
+                "status": 429,
+                "code": "RATE_LIMIT_EXCEEDED"
+            },
+            "error": "RATE_LIMIT_EXCEEDED"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:11:42",
+        "epoch": 1795245102,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+910000000000",
+        "provider": "Mock \/ Sandbox Simulator",
+        "success": false,
+        "error": "NOT_RCS_REGISTERED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Simulated Carrier Failure: Number is not registered for RCS.",
+            "raw": {
+                "status": 404,
+                "code": "NOT_RCS_REGISTERED"
+            },
+            "error": "NOT_RCS_REGISTERED"
+        }
+    },
+    {
+        "timestamp": "2026-11-21 07:11:42",
+        "epoch": 1795245102,
+        "action": "CODE_REQUEST_FAILED",
+        "phone": "+919876543299",
+        "provider": "Google Messages Deactivation Gateway (messages.google.com)",
+        "success": false,
+        "error": "RECAPTCHA_REQUIRED",
+        "details": {
+            "success": false,
+            "session_id": null,
+            "message": "Missing Google reCAPTCHA Enterprise token. Google requires a valid client-side reCAPTCHA token (site-key: 6LdJXEEgAAAAAIAXmMPafzNatvOW1Dg8xh2TZRaW) to trigger SMS code dispatch.",
+            "raw": null,
+            "error": "RECAPTCHA_REQUIRED",
+            "site_key": "6LdJXEEgAAAAAIAXmMPafzNatvOW1Dg8xh2TZRaW",
+            "instructions": "Solve the embedded reCAPTCHA challenge in the UI or provide a valid recaptcha_token parameter."
+        }
+    }
+]

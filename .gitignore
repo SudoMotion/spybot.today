@@ -1,0 +1,6 @@
+.env
+firebase-service.json
+storage/
+*.log
+*.sqlite
+*.db

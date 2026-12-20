@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Shadow Filter -->
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    
+    <!-- Gradients -->
+    <linearGradient id="bodyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="30%" stop-color="#0284c7"/>
+      <stop offset="70%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+
+    <linearGradient id="innerGripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+
+    <linearGradient id="btnAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <linearGradient id="btnRose" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+
+    <linearGradient id="btnEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <linearGradient id="btnPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8b4fe"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+
+    <linearGradient id="dpadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+
+    <linearGradient id="stickGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Controller Outer Body -->
+  <g filter="url(#shadow)">
+    <!-- Main Shell -->
+    <path d="M168,100 C216,108 296,108 344,100 C398,92 462,130 478,212 C494,294 456,396 406,412 C362,426 318,360 292,316 C274,286 238,286 220,316 C194,360 150,426 106,412 C56,396 18,294 34,212 C50,130 114,92 168,100 Z" fill="url(#bodyGradient)"/>
+    
+    <!-- Grip Highlights / Ergonomic side contour -->
+    <path d="M47,218 C58,154 112,118 160,118 C130,150 94,228 102,328 C86,306 43,260 47,218 Z" fill="#ffffff" opacity="0.18"/>
+    <path d="M465,218 C454,154 400,118 352,118 C382,150 418,228 410,328 C426,306 469,260 465,218 Z" fill="#000000" opacity="0.16"/>
+  </g>
+
+  <!-- Center Touchpad / Core Badge Area -->
+  <path d="M188,144 C228,152 284,152 324,144 C334,142 342,150 340,160 L330,224 C328,234 320,242 310,242 L202,242 C192,242 184,234 182,224 L172,160 C170,150 178,142 188,144 Z" fill="url(#innerGripGrad)"/>
+  
+  <!-- Glowing Center LED Stripe -->
+  <path d="M216,168 L296,168 C302,168 306,172 305,178 L303,184 C302,188 298,192 293,192 L219,192 C214,192 210,188 209,184 L207,178 C206,172 210,168 216,168 Z" fill="url(#accentCyan)"/>
+
+  <!-- Left Side: Directional Pad (D-PAD) -->
+  <g transform="translate(142, 230)">
+    <!-- Base plate -->
+    <circle cx="0" cy="0" r="54" fill="#0f172a" opacity="0.4"/>
+    <!-- Cross shape -->
+    <path d="M-14,-46 C-14,-50 -10,-54 -6,-54 L6,-54 C10,-54 14,-50 14,-46 L14,-14 L46,-14 C50,-14 54,-10 54,-6 L54,6 C54,10 50,14 46,14 L14,14 L14,46 C14,50 10,54 6,54 L-6,54 C-10,54 -14,50 -14,46 L-14,14 L-46,14 C-50,14 -54,10 -54,6 L-54,-6 C-54,-10 -50,-14 -46,-14 L-14,-14 Z" fill="url(#dpadGrad)"/>
+    <!-- Center D-pad dimple -->
+    <circle cx="0" cy="0" r="10" fill="#0f172a"/>
+    <!-- Direction arrows -->
+    <polygon points="0,-42 -6,-32 6,-32" fill="#94a3b8"/>
+    <polygon points="0,42 -6,32 6,32" fill="#94a3b8"/>
+    <polygon points="-42,0 -32,-6 -32,6" fill="#94a3b8"/>
+    <polygon points="42,0 32,-6 32,6" fill="#94a3b8"/>
+  </g>
+
+  <!-- Right Side: Action Buttons (A, B, X, Y) -->
+  <g transform="translate(370, 230)">
+    <!-- Base Plate -->
+    <circle cx="0" cy="0" r="54" fill="#0f172a" opacity="0.4"/>
+    
+    <!-- Top Button (Y - Amber) -->
+    <circle cx="0" cy="-34" r="16" fill="url(#btnAmber)"/>
+    <path d="M-6,-40 L0,-32 L6,-40 M0,-32 L0,-26" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+    <!-- Right Button (B - Rose) -->
+    <circle cx="34" cy="0" r="16" fill="url(#btnRose)"/>
+    <circle cx="34" cy="0" r="7" stroke="#ffffff" stroke-width="3" fill="none"/>
+
+    <!-- Bottom Button (A - Emerald) -->
+    <circle cx="0" cy="34" r="16" fill="url(#btnEmerald)"/>
+    <path d="M-6,40 L0,26 L6,40 M-4,35 L4,35" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+
+    <!-- Left Button (X - Purple) -->
+    <circle cx="-34" cy="0" r="16" fill="url(#btnPurple)"/>
+    <path d="M-39,-5 L-29,5 M-29,-5 L-39,5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Dual Analog Thumbsticks -->
+  <!-- Left Thumbstick -->
+  <g transform="translate(202, 306)">
+    <circle cx="0" cy="0" r="38" fill="#090d16"/>
+    <circle cx="0" cy="0" r="32" fill="url(#stickGrad)"/>
+    <circle cx="0" cy="0" r="22" fill="#1e293b"/>
+    <!-- Grip notches -->
+    <circle cx="0" cy="-14" r="3" fill="#64748b"/>
+    <circle cx="0" cy="14" r="3" fill="#64748b"/>
+    <circle cx="-14" cy="0" r="3" fill="#64748b"/>
+    <circle cx="14" cy="0" r="3" fill="#64748b"/>
+    <!-- Cyan glow ring -->
+    <circle cx="0" cy="0" r="28" stroke="url(#accentCyan)" stroke-width="2.5" fill="none" opacity="0.8"/>
+  </g>
+
+  <!-- Right Thumbstick -->
+  <g transform="translate(310, 306)">
+    <circle cx="0" cy="0" r="38" fill="#090d16"/>
+    <circle cx="0" cy="0" r="32" fill="url(#stickGrad)"/>
+    <circle cx="0" cy="0" r="22" fill="#1e293b"/>
+    <!-- Grip notches -->
+    <circle cx="0" cy="-14" r="3" fill="#64748b"/>
+    <circle cx="0" cy="14" r="3" fill="#64748b"/>
+    <circle cx="-14" cy="0" r="3" fill="#64748b"/>
+    <circle cx="14" cy="0" r="3" fill="#64748b"/>
+    <!-- Cyan glow ring -->
+    <circle cx="0" cy="0" r="28" stroke="url(#accentCyan)" stroke-width="2.5" fill="none" opacity="0.8"/>
+  </g>
+
+  <!-- Center Home / Player Button -->
+  <circle cx="256" cy="242" r="16" fill="url(#accentCyan)"/>
+  <path d="M250,246 L256,236 L262,246 Z" fill="#0f172a"/>
+</svg>

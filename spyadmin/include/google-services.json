@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1051177415155",
+    "project_id": "vibe-matchvibe-match",
+    "storage_bucket": "vibe-matchvibe-match.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1051177415155:android:7b79cc9f664e8f84d2e286",
+        "android_client_info": {
+          "package_name": "com.googlevibe.vibematching"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcG-_6qzz5UBfu6VbQKSjEI0Jql9OR97Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

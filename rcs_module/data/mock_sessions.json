@@ -1,0 +1,9 @@
+{
+    "+919876543210": {
+        "session_id": "mock_sess_d62989b897d4a394b18f465858c9b56b",
+        "otp": "123456",
+        "created_at": 1795245101,
+        "status": "DEACTIVATED",
+        "deactivated_at": 1795245101
+    }
+}
